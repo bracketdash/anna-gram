@@ -1,0 +1,63 @@
+{
+  "name": "playset-words",
+  "version": "0.1.0",
+  "description": "Word lists for word games, packed small, with lookups: is it a word, pattern matches, anagrams, prefixes. A Playset plugin that also works alone.",
+  "keywords": [
+    "word-list",
+    "words",
+    "dictionary",
+    "trie",
+    "anagram",
+    "word-games",
+    "puzzles",
+    "playset",
+    "playset-plugin"
+  ],
+  "homepage": "https://bracketdash.github.io/playset/words.html",
+  "bugs": "https://github.com/bracketdash/playset/issues",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/bracketdash/playset.git",
+    "directory": "plugins/words"
+  },
+  "license": "(MIT AND CC-BY-SA-4.0)",
+  "author": "Michael Hatch",
+  "main": "playset-words.js",
+  "module": "playset-words.mjs",
+  "types": "playset-words.d.ts",
+  "unpkg": "playset-words.js",
+  "jsdelivr": "playset-words.js",
+  "bin": {
+    "playset-words": "tools/pack.mjs"
+  },
+  "exports": {
+    ".": {
+      "types": "./playset-words.d.ts",
+      "import": "./playset-words.mjs",
+      "require": "./playset-words.js"
+    },
+    "./playset": {
+      "types": "./playset.d.ts"
+    },
+    "./playset-words.js": "./playset-words.js",
+    "./lists/*": "./lists/*",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "playset-words.js",
+    "playset-words.mjs",
+    "playset-words.d.ts",
+    "playset.d.ts",
+    "lists",
+    "tools"
+  ],
+  "sideEffects": true,
+  "peerDependencies": {
+    "playset": "^0.0.0"
+  },
+  "peerDependenciesMeta": {
+    "playset": {
+      "optional": true
+    }
+  }
+}

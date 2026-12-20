@@ -1,4 +1,4 @@
-// Type definitions for Playset words 1.0.3
+// Type definitions for Playset words 1.1.0
 
 /** How a list is packed. */
 export type WordFormat = "trie" | "columns" | "spaced";

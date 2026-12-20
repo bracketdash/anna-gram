@@ -19,7 +19,11 @@ words.anagrams("tinsel"); // ["elints", "enlist", "inlets", "listen", "silent", 
 words.startingWith("quiz"); // ["quiz", "quizmaster", …]
 ```
 
-With npm (once it's published) it's the `playset-words` package:
+With npm it's the `playset-words` package:
+
+```sh
+npm install playset-words
+```
 
 ```js
 import words from "playset-words"; // in Node, a list loads itself when first used
@@ -43,11 +47,9 @@ words.add("animals", ["cat", "dog", "emu"]);
 or pack a text file (one word per line) into a file a page can load:
 
 ```sh
-node tools/pack.mjs pack animals.txt     # writes animals.js
-node tools/pack.mjs unpack animals.js    # prints the words again
+npx playset-words pack animals.txt     # writes animals.js
+npx playset-words unpack animals.js    # prints the words again
 ```
-
-Once the package is on npm, the same tool is `npx playset-words`.
 
 ## In this folder
 

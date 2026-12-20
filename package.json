@@ -59,5 +59,8 @@
     "playset": {
       "optional": true
     }
+  },
+  "publishConfig": {
+    "access": "public"
   }
 }

@@ -49,7 +49,7 @@
     "playset-words.d.ts",
     "playset.d.ts",
     "lists",
-    "tools"
+    "tools/pack.mjs"
   ],
   "sideEffects": true,
   "peerDependencies": {

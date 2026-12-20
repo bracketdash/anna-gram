@@ -1,6 +1,6 @@
 {
   "name": "playset-words",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "description": "Word lists for word games, packed small, with lookups: is it a word, pattern matches, anagrams, prefixes. A Playset plugin that also works alone.",
   "keywords": [
     "word-list",
@@ -53,7 +53,7 @@
   ],
   "sideEffects": true,
   "peerDependencies": {
-    "playset": "^0.0.0"
+    "playset": "^1.0.0"
   },
   "peerDependenciesMeta": {
     "playset": {

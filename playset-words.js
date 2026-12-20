@@ -1,5 +1,5 @@
 /*!
- * Playset words v1.0.1: word lists for word games, and the code to search them.
+ * Playset words v1.0.2: word lists for word games, and the code to search them.
  * https://github.com/bracketdash/playset · MIT License · (c) Michael Hatch
  * (The lists have their own licenses: see the README.)
  *
@@ -27,7 +27,7 @@
 (function (root) {
   "use strict";
 
-  const VERSION = "1.0.1";
+  const VERSION = "1.0.2";
 
   // Packed lists live here. Each list file adds itself, whether it loads before this file or after.
   const DATA = (root.PlaysetWordData = root.PlaysetWordData || {});

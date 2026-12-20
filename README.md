@@ -43,9 +43,11 @@ words.add("animals", ["cat", "dog", "emu"]);
 or pack a text file (one word per line) into a file a page can load:
 
 ```sh
-npx playset-words pack animals.txt     # writes animals.js
-npx playset-words unpack animals.js    # prints the words again
+node tools/pack.mjs pack animals.txt     # writes animals.js
+node tools/pack.mjs unpack animals.js    # prints the words again
 ```
+
+Once the package is on npm, the same tool is `npx playset-words`.
 
 ## In this folder
 

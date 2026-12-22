@@ -10,9 +10,9 @@
  * then:
  *   Playset.words.list("enable")            every word, as an array
  *   Playset.words.isWord("zebra")           true
- *   Playset.words.match("h?ll?")            ["hello", "hills", …]
- *   Playset.words.anagrams("tinsel")        ["enlist", "inlets", "listen", "silent", "lines", …]
- *   Playset.words.startingWith("quiz")      ["quiz", "quizzed", …]
+ *   Playset.words.match("h?ll?")            ["hallo", "hello", "hills", …]
+ *   Playset.words.anagrams("tinsel")        ["elints", "enlist", "inlets", "listen", …]
+ *   Playset.words.startingWith("quiz")      ["quiz", "quizmaster", …]
  * or let it fetch a list when it's first needed:
  *   const words = await Playset.words.load("enable");
  *
@@ -220,6 +220,7 @@
 
   /** How a packed list is packed: "trie", "columns" or "spaced". */
   function formatOf(packed) {
+    if (packed.includes(" ")) return "spaced"; // first, as its words can hold anything else
     if (packed.startsWith("{")) return "trie";
     return packed.includes(";") || /[0-9]/.test(packed) ? "columns" : "spaced";
   }
@@ -235,7 +236,9 @@
       const bad = words.find((w) => /\s/.test(w) || w === "");
       if (bad !== undefined)
         throw new Error(`Playset words: "${bad}" can't go in a spaced list (no spaces or empty words).`);
-      return words.join(" ");
+      const text = words.join(" ");
+      // One word alone, such as "mp3", could pass for another format: a space after it settles that.
+      return formatOf(text) === "spaced" ? text : text + " ";
     }
     if (format !== "trie" && format !== "columns")
       throw new Error(`Playset words: no format called "${format}" (trie, columns or spaced).`);
@@ -252,7 +255,7 @@
     const format = formatOf(packed);
     if (format === "trie") return trieWords(packed).sort();
     if (format === "columns") return decodeColumns(packed);
-    return packed === "" ? [] : packed.split(" ");
+    return packed.split(" ").filter(Boolean);
   }
 
   /** The names of the lists that are loaded now. */
@@ -306,7 +309,8 @@
    * Fetch a list if it isn't loaded yet, then give it as an array: a Promise.
    *   const words = await Playset.words.load("enable");
    * A list in the box comes from the lists/ folder beside this file (change the folder with
-   * Playset.words.base = "https://…/lists/"). For your own, pass its address:
+   * Playset.words.base = "https://…/lists/"; an ES module can't tell where it is, so there
+   * it's lists/ beside the page until you set it). For your own, pass its address:
    *   await Playset.words.load("animals", "words/animals.js");
    * made with the packing tool (see the README). In Node it reads the file.
    */

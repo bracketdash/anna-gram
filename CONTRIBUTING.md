@@ -24,15 +24,15 @@ npm run format         # Prettier; CI runs format:check
 
 The tools need Node 22 or newer and Chrome (set `CHROME` to its path if it isn't found).
 
-| Path                               | What it is                                                                    |
-| ---------------------------------- | ----------------------------------------------------------------------------- |
-| `anna-gram.js`, `anna-gram.mjs`    | The library, and its ES module wrapper                                        |
-| `anna-gram.d.ts`, `playset.d.ts`   | Its types, and the types for `Playset.AnnaGram`                               |
-| `sources/`, `lists/`               | The lists as plain text, and packed. Don't edit `lists/`: run `npm run lists` |
-| `tools/lists.mjs`, `tools/cli.mjs` | The list tools: `anna-gram/tools`, and the command line over them             |
-| `tools/build.mjs`                  | Which lists there are, and how each is made                                   |
-| `docs/`                            | The site, published to GitHub Pages                                           |
-| `tests/`                           | The checks, and the runner                                                    |
+| Path                               | What it is                                                                                                                                                                      |
+| ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `anna-gram.js`, `anna-gram.mjs`    | The library, and its ES module wrapper                                                                                                                                          |
+| `anna-gram.d.ts`, `playset.d.ts`   | Its types, and the types for `Playset.AnnaGram`                                                                                                                                 |
+| `sources/`, `lists/`               | The lists as plain text, and packed. Don't edit `lists/`: run `npm run lists`. `sources/rude.rot13.txt` has the words `isRude` knows, in ROT13 so nobody reads them by accident |
+| `tools/lists.mjs`, `tools/cli.mjs` | The list tools: `anna-gram/tools`, and the command line over them                                                                                                               |
+| `tools/build.mjs`                  | Which lists there are, and how each is made                                                                                                                                     |
+| `docs/`                            | The site, published to GitHub Pages                                                                                                                                             |
+| `tests/`                           | The checks, and the runner                                                                                                                                                      |
 
 When you add a function: write it with a comment, add it to the exports in both files and to the types, put it in the guide (a test checks all of that), add a test, and add a line under "Unreleased" in `CHANGELOG.md`.
 

@@ -43,7 +43,7 @@ With npm, `npm install anna-gram`, then `import words from "anna-gram"`. In Node
 | ---------- | ------------------------------------------------------------ | ------ | ---------------------------------------------------------------------------------------------------- |
 | `enable`   | About 173,000, A to Z                                        | 490 KB | ENABLE, a list made for word games. Public domain.                                                   |
 | `common`   | The 46,000 most used, most used first                        | 364 KB | [FrequencyWords](https://github.com/hermitdave/FrequencyWords) by Hermit Dave (en_50k), CC BY-SA 4.0 |
-| `everyday` | The 32,000 in both, less the rude ones                       | 268 KB | Made from `common`, so CC BY-SA 4.0                                                                  |
+| `everyday` | The 32,000 in both, less the rude ones                       | 266 KB | Made from `common`, so CC BY-SA 4.0                                                                  |
 | `newer`    | 93 words games have taken in since ENABLE, such as QI and ZA | 1 KB   | Written for this package. MIT.                                                                       |
 
 A page fetches only the lists it asks for. The official tournament lists are copyrighted, so they aren't here. If you have a copy, `fromText` reads it.

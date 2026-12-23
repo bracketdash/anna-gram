@@ -6,6 +6,8 @@ AnnaGram began as `playset-words`, a plugin in the [Playset](https://github.com/
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-23
+
 ### Added
 
 - **`Playset.AnnaGram`**, this library's name when Playset is on the page, from a plugin called `annagram`. It was `Playset.words`, from the `playset-words` days; that still works, so nothing breaks.
@@ -32,5 +34,6 @@ AnnaGram began as `playset-words`, a plugin in the [Playset](https://github.com/
 
 - A spaced list keeps words with digits or symbols. `add("bots", ["r2d2", "c3po"])` came back as single letters, and words with `;` or a leading `{` could throw.
 
-[Unreleased]: https://github.com/bracketdash/anna-gram/compare/v1.0.0...HEAD
+[Unreleased]: https://github.com/bracketdash/anna-gram/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/bracketdash/anna-gram/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/bracketdash/anna-gram/releases/tag/v1.0.0

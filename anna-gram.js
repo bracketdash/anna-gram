@@ -1,5 +1,5 @@
 /*!
- * AnnaGram v1.0.0: word lists for word games, and the code to search them.
+ * AnnaGram v1.1.0: word lists for word games, and the code to search them.
  * https://github.com/bracketdash/anna-gram · MIT License · (c) Michael Hatch
  * (The lists have their own licenses: see the README.)
  *
@@ -29,7 +29,7 @@
 (function (root) {
   "use strict";
 
-  const VERSION = "1.0.0";
+  const VERSION = "1.1.0";
 
   // Packed lists live here. Each list file adds itself, whether it loads before this file or after.
   // PlaysetWordData is the name files packed by playset-words use (this library's old name), so it's the same object.

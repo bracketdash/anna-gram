@@ -1,6 +1,6 @@
 {
   "name": "anna-gram",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Word lists for word games, packed small, and the tools to search and make them: patterns, anagrams, ladders, letter grids, spelling suggestions and more. Works alone, in a page or Node, and as a Playset plugin.",
   "keywords": [
     "word-list",

@@ -56,6 +56,10 @@ npx anna-gram clean raw.txt --min 3 | npx anna-gram both everyday - --out mine.j
 
 That tidies a rough file, keeps the everyday words, and packs them into a file a page can load. There's also `find`, `any`, `without`, `rank`, `count`, `stats`, `anagrams`, `check`, `pack` and `unpack`: run `npx anna-gram` for the options. The same steps are functions in `anna-gram/tools`, for a Node script of your own.
 
+## Coming from playset-words
+
+AnnaGram used to be the `playset-words` package. To move over, install `anna-gram` instead, load `anna-gram.js` and its `lists/`, and use `AnnaGram` where you had `PlaysetWords`. `Playset.words` keeps its name, and list files you've packed still work. [The guide](https://bracketdash.github.io/anna-gram/guide.html#from-playset-words) has the details.
+
 ## Contributing
 
 See [CONTRIBUTING.md](CONTRIBUTING.md).

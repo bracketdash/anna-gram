@@ -6,6 +6,10 @@ AnnaGram began as `playset-words`, a plugin in the [Playset](https://github.com/
 
 ## [Unreleased]
 
+### Added
+
+- Docs: how to move over from `playset-words`, in the guide and the README.
+
 ## [1.0.0] - 2026-12-23
 
 ### Added

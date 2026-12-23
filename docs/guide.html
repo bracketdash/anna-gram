@@ -382,6 +382,30 @@ writeFileSync(&quot;mine.js&quot;, fileFor(&quot;mine&quot;, list, &quot;spaced&
         add <code>import "anna-gram/playset"</code> and <code>Playset.words</code> is typed. The library itself is typed
         already.
       </p>
+      <h2 id="from-playset-words">Coming from playset-words</h2>
+      <p>
+        AnnaGram used to be the <code>playset-words</code> package, a plugin in the Playset repo. That package still
+        works, but it gets no more updates. To move over:
+      </p>
+      <ul>
+        <li>
+          <strong>With npm</strong>, install <code>anna-gram</code> in place of <code>playset-words</code>, and import
+          from <code>"anna-gram"</code>.
+        </li>
+        <li>
+          <strong>With script tags</strong>, load <code>anna-gram@1/anna-gram.js</code> in place of
+          <code>playset-words@1/playset-words.js</code>, and its <code>lists/</code> along with it.
+        </li>
+        <li><strong>Without Playset</strong>, the global <code>PlaysetWords</code> is now <code>AnnaGram</code>.</li>
+        <li>
+          <strong>On the command line</strong>, <code>npx playset-words pack</code> is now
+          <code>npx anna-gram pack</code>.
+        </li>
+      </ul>
+      <p>
+        <code>Playset.words</code> keeps its name, every function works as it did, and list files you’ve packed with
+        <code>playset-words</code> still load.
+      </p>
     </main>
     <footer class="wrap footer">
       <p>

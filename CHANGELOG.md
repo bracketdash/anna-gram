@@ -6,6 +6,14 @@ AnnaGram began as `playset-words`, a plugin in the [Playset](https://github.com/
 
 ## [Unreleased]
 
+### Added
+
+- **`isRude`**, which knows about 600 swear words, slurs and crude words, so a page can keep them out of random puzzles, suggestions and answers. It needs no list loaded.
+
+### Changed
+
+- **The `everyday` list leaves out rude words.** It's the list to pick puzzle words from, and some were near the top.
+
 ## [1.1.0] - 2026-12-23
 
 ### Added

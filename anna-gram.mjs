@@ -34,6 +34,7 @@ export const {
   mask,
   maskSize,
   ranks,
+  isRude,
   points,
   fromText,
   dictionary,

@@ -105,7 +105,7 @@
     <script src="https://cdn.jsdelivr.net/npm/playset@1/plugins/utils/playset-utils.js"></script>
     <script src="../../anna-gram.js"></script>
     <script>
-      const { random, store, words } = Playset;
+      const { random, store, AnnaGram: words } = Playset;
       const SAVE = "playset-example-word-hunt";
       const EVERYDAY = 16000; // how far down the everyday list still counts as an everyday word
       const $ = (id) => document.getElementById(id);
@@ -122,7 +122,7 @@
         const source = random.pick(sevens, rng);
         letters = random.shuffle([...source], rng);
 
-        answers = words.anagrams(source, "enable", { min: 3 });
+        answers = words.anagrams(source, "enable", { min: 3 }).filter((w) => !words.isRude(w));
         everyday = answers.filter((w) => known.has(w));
 
         const saved = store.read(SAVE, {});

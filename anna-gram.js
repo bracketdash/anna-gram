@@ -18,7 +18,7 @@
  *   const words = await AnnaGram.load("enable");
  *
  * Lists in the box: "enable" (about 173,000 words for word games), "common" (the 46,000
- * most used words, most used first), "everyday" (the words in both, most used first) and
+ * most used words, most used first), "everyday" (the words in both, most used first, less the rude ones) and
  * "newer" (words that came along after enable). Add your own with AnnaGram.add(name, words).
  *
  * In Node:
@@ -473,6 +473,22 @@
     let n = 0;
     for (; m; m &= m - 1) n++;
     return n;
+  }
+
+  // The words isRude() knows, packed. Made from sources/rude.rot13.txt by npm run lists; don't edit it here.
+  const RUDE =
+    "{abOS3naLlY4tinegrOisM8porNographiC2Y13uSeS5rsED1holES5S1Y4sSeS2holES5wipE7badasSeS6starDieS3lY2S1Y6tshiT6estialitY9itcHeD1N1rieS3Y2S2ieR1sT3lY2NesSeS5G3S1Y5lowjoBS7ollocKS6neRS4oBieS3S4rainfaG7uggeReD2ieS2nG3S1Y5llshiTS1teD1R2inG10ttheaDS4olE8chickenshiTS9namaN2eN4KS1Y5liToraL2ideS3SeS6S4ocKheaD4SuckeRS3inG9ocHeS2iE4liES4NS4uM1nnilinguSeS10TS4yberporNS10dagOeS2S3rkeYS3iES3Y4icKeD2heaDS5inG3S3ldOES2S4pshiTS7ogshiT6umbasS6ykES1Y5ejaculatED1S2inG2oNS3vE3oRS1Y11faGgeD1RY3ieR1sT3nGlY5oTeD2inGS4rieS3Y2S1Y3Y2oTeD1RS3inGS4S1Y3S3elcH2latED1S2inG2ONS2S3oRS3riceS3XeS9minazIS8ucKeD1RS3facE4heaD4iNG3ofFS4S1uPS3wiT7gangbanGeD1RS3inG3S8obshitES7oKS4yPpeD1RS3inG4S4handjoB5rdasSeS8omOS3nkeYS3iES3Y3rnY2seshiTS10incesTS1uouSlY2nesSeS14juNS6jaPS3eweD2inG5igaboOS6sMS3zZ4kaffiRS4iRS5ickasS5kES5labiA4esbOS4ZeS2zA1eS2iES3O1Y5masturbatED1S2inG2oNaL2S4oRS1Y11ingE4ofoS3lesTatioNS6eD1RS3fuLlY5inG3S5ngoloiDS8therfucKeRS3iNG12ulattOeS2isM3S8nazIficatioNS7eD1S3YinG5isM3SM5egresS3OdoM3eS2fY2heaD3ooD4iDaL2S2sH1M2zatioN5E3likE3oiD4phiLE1isM1T3S3obES2iAC1S2sT7S1tiC7iggArDeD2inG2zE3linesSeS5G3Y2nesS4S3S2eRdoM3fisH4goosE5heaD4isH1M3linG4S1toE3weeD4Y7orgasMeD2iC1nG3S4ieS3Y3utbitcHeD1S2inG10verfaGgeD10paederasT5ophilES9kI3ederasTiCallY5eS3S1Y6ophilES2iAC1S2C8nilE2SeS6hallIC2uSeS8ickaninnieS3Y8sSanTS4eD1RS2S2inG3Y4ooftaHS3eRS5ntanGS6vES2Y3rNerastiC7ieR1sT4OcraT4grapHeRS3iCallY5eS2sT3Y6logicaL7S2S1Y4ronegrOisM10ussieS3Y5quimS5rapED1RS2S2inG2sTS6edskiNS6tarDeD2S7sambOS5crotAL2uMS7emeN2inegrO5pornographiC1eS3Y14heeneyS3iES3Y3getZ5icksAS5TbaG3E1faceD5heaDS4olE2usE5lesS3isTS4oaDS5StorM5teD1R2ieR1sT3NG3Y5kanKeD1RS3ieR1sT3nG3S1Y5luThooD4S1teRY3ieR1sT3kiN3sHlY2nesSeS9Y5martasSeS8egmAS6odomisTS3tESS4zED1S2inG5Y4nofabitcH8uvabitcH10pastiCS5ZeS2ZeS5iCKS2S4quaWS5uperbitcHeS12testiclES8iTS1tiES3Y4rannieS3Y5urDS4waTS5unfaggeD3oteD7negrO7vaginAE1LlY3S6ulvAE1L1S6wanKeD1RS3inG3S1Y4etbacKS7horEDoMS4housES6likE4masteRlY2S1Y6ongeRS3inG7ShiP3oNS5inG2sHlY2nesS10iseasSeS8oGgisH4S2PS4yiDS5";
+  let rude = null;
+
+  /**
+   * Is this a word to keep off the page unless the player typed it: swearing, slurs and crude words?
+   * The lists have them, since word games allow many of them. Nothing else here leaves them out for you:
+   *   words.find({ using: "aeglnpt", where: (w) => !words.isRude(w) })
+   * Some have an innocent meaning too. Needs no list loaded.
+   */
+  function isRude(word) {
+    if (!rude) rude = new Set(trieWords(RUDE));
+    return rude.has(clean(word));
   }
 
   /** Each word's place in a list, from 0, as a Map: in "common", how well known a word is. Made once, then kept. */
@@ -966,6 +982,7 @@ o'clock mustn't needn't`
     mask,
     maskSize,
     ranks,
+    isRude,
     points,
     fromText,
     dictionary,

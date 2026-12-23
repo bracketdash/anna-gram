@@ -26,16 +26,16 @@ With npm, `npm install anna-gram`, then `import words from "anna-gram"`. In Node
 
 ## What it does
 
-| For                       | Functions                                                     |
-| ------------------------- | ------------------------------------------------------------- |
-| Looking words up          | `isWord`, `match`, `anagrams`, `startingWith`, `closest`      |
-| Searching by any clue     | `find`, `pick`                                                |
-| Word ladders and hooks    | `neighbors`, `ladder`, `hooks`                                |
-| Grids of letters          | `grid`                                                        |
-| Codes and guessing games  | `shape`, `sameShape`, `wordCosts`, `marks`, `fitting`         |
-| Letters, points and stats | `clean`, `mask`, `maskSize`, `ranks`, `points`, `stats`       |
-| Lists of your own         | `add`, `fromText`, `dictionary`, `pack`, `unpack`             |
-| Solvers of your own       | `trie`, a list as typed arrays you can walk millions of times |
+| For                       | Functions                                                         |
+| ------------------------- | ----------------------------------------------------------------- |
+| Looking words up          | `isWord`, `match`, `anagrams`, `startingWith`, `closest`          |
+| Searching by any clue     | `find`, `pick`                                                    |
+| Word ladders and hooks    | `neighbors`, `ladder`, `hooks`                                    |
+| Grids of letters          | `grid`                                                            |
+| Codes and guessing games  | `shape`, `sameShape`, `wordCosts`, `marks`, `fitting`             |
+| Letters, points and stats | `clean`, `mask`, `maskSize`, `ranks`, `isRude`, `points`, `stats` |
+| Lists of your own         | `add`, `fromText`, `dictionary`, `pack`, `unpack`                 |
+| Solvers of your own       | `trie`, a list as typed arrays you can walk millions of times     |
 
 ## The lists
 
@@ -43,7 +43,7 @@ With npm, `npm install anna-gram`, then `import words from "anna-gram"`. In Node
 | ---------- | ------------------------------------------------------------ | ------ | ---------------------------------------------------------------------------------------------------- |
 | `enable`   | About 173,000, A to Z                                        | 490 KB | ENABLE, a list made for word games. Public domain.                                                   |
 | `common`   | The 46,000 most used, most used first                        | 364 KB | [FrequencyWords](https://github.com/hermitdave/FrequencyWords) by Hermit Dave (en_50k), CC BY-SA 4.0 |
-| `everyday` | The 32,000 in both, most used first                          | 268 KB | Made from `common`, so CC BY-SA 4.0                                                                  |
+| `everyday` | The 32,000 in both, less the rude ones                       | 268 KB | Made from `common`, so CC BY-SA 4.0                                                                  |
 | `newer`    | 93 words games have taken in since ENABLE, such as QI and ZA | 1 KB   | Written for this package. MIT.                                                                       |
 
 A page fetches only the lists it asks for. The official tournament lists are copyrighted, so they aren't here. If you have a copy, `fromText` reads it.

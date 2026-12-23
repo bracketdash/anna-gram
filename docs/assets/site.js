@@ -11,7 +11,7 @@ function search() {
   document.getElementById("call").firstElementChild.textContent = `words.find(${JSON.stringify(clues)
     .replace(/"(\w+)":/g, " $1: ")
     .replace("}", " }")})`;
-  const found = words.find(clues);
+  const found = words.find(clues).filter((word) => !words.isRude(word));
   said.textContent =
     found.length === 1
       ? "1 word fits."

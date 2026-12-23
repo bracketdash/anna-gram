@@ -104,7 +104,7 @@ words.anagrams(&quot;tinsel&quot;);</code></pre>
             </tr>
             <tr>
               <th scope="row"><code>everyday</code></th>
-              <td>32,538: the ones in both</td>
+              <td>32,357: the ones in both, less the rude ones</td>
               <td>Most used first</td>
               <td>268 KB</td>
               <td>CC BY-SA 4.0</td>
@@ -257,6 +257,14 @@ words.ladder(&quot;cold&quot;, &quot;warm&quot;, &quot;enable&quot;, { where: (w
         </dd>
         <dt><code>ranks(name)</code></dt>
         <dd>A Map of each word’s place in a list. In <code>common</code>, that’s how well known it is.</dd>
+        <dt><code>isRude(word)</code></dt>
+        <dd>
+          Whether it’s swearing, a slur or a crude word. The lists have these, since word games allow many of them, so
+          check any word your page brings up by itself: a random puzzle, a suggestion or a list of answers. Words a
+          player types are another matter. It’s a list of about 600 words, so it won’t catch everything, and some of
+          them have an innocent meaning too.
+          <code>words.find({ length: 5, where: (w) =&gt; !words.isRude(w) })</code>
+        </dd>
         <dt><code>points(word, values)</code></dt>
         <dd>
           What the letters score, by <code>LETTER_POINTS</code> or 26 numbers of your own. <code>LETTER_TILES</code> has

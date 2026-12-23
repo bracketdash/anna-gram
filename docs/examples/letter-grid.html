@@ -87,10 +87,8 @@
       function search() {
         light([]);
         if (!words.has("enable")) return;
-        const found = words.grid(
-          cells.map((cell) => cell.value),
-          4,
-        );
+        const letters = cells.map((cell) => cell.value);
+        const found = words.grid(letters, 4).filter(({ word }) => !words.isRude(word));
         $("said").textContent =
           found.length === 1 ? "1 word." : `${found.length} words${found.length > 60 ? ". The longest 60:" : "."}`;
         $("found").replaceChildren(

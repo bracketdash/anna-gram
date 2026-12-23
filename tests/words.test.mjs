@@ -9,7 +9,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { createContext, runInContext } from "node:vm";
 import { fileURLToPath } from "node:url";
-import { LISTS } from "../tools/build.mjs";
+import { LISTS, rudeWords } from "../tools/build.mjs";
 import { fileFor, listsIn } from "../tools/lists.mjs";
 
 const require = createRequire(import.meta.url);
@@ -94,13 +94,27 @@ test("the list files are what the build tool makes from their sources", () => {
   }
 });
 
-test("everyday has the common words that enable has, and newer has none of enable's", () => {
+test("everyday has the common words that enable has, less the rude ones, and newer has none of enable's", () => {
   const enable = new Set(W.list("enable"));
   assert.deepEqual(
     W.list("everyday"),
-    W.list("common").filter((w) => enable.has(w)),
+    W.list("common").filter((w) => enable.has(w) && !W.isRude(w)),
   );
   assert.ok(W.isWord("qi", "newer") && W.list("newer").every((w) => !enable.has(w)));
+});
+
+test("isRude knows its list, and leaves innocent look-alikes alone", () => {
+  const rude = rudeWords();
+  assert.ok(
+    rude.length > 500 && rude.every((w) => /^[a-z]+$/.test(w) && W.isRude(w)),
+    "npm run lists packs the source",
+  );
+  assert.ok(W.isRude("Shit") && !W.isRude("") && !W.isRude("zzzz"));
+  const innocent =
+    "arsenal assassin assess bass bitcoin booby brass button circumstance class cockpit cocktail cucumber dickens " +
+    "document grape hello jackass montenegro peacock pissarro raccoon scrape shiitake shitake snigger swank title " +
+    "therapist analysis analyst titan titter saltwater scunthorpe sussex pakistan japan gypsum gypsy hoe damn";
+  for (const w of innocent.split(" ")) assert.equal(W.isRude(w), false, w);
 });
 
 test("the common list starts with the most used words, and holds only plain words", () => {

@@ -156,6 +156,8 @@ export interface AnnaGram {
   maskSize(mask: number): number;
   /** Each word's place in a list, from 0: in "common", how well known it is. */
   ranks(name?: string): Map<string, number>;
+  /** Is this swearing, a slur or a crude word, to keep off the page unless the player typed it? */
+  isRude(word: string): boolean;
   /** The points for a word's letters, by LETTER_POINTS or your own 26 numbers. */
   points(word: string, values?: readonly number[]): number;
 
@@ -235,6 +237,7 @@ export const clean: AnnaGram["clean"];
 export const mask: AnnaGram["mask"];
 export const maskSize: AnnaGram["maskSize"];
 export const ranks: AnnaGram["ranks"];
+export const isRude: AnnaGram["isRude"];
 export const points: AnnaGram["points"];
 export const fromText: AnnaGram["fromText"];
 export const dictionary: AnnaGram["dictionary"];

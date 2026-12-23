@@ -28,7 +28,7 @@ The word lists have their own terms:
 - lists/enable.js and sources/enable.txt: the ENABLE word list (Enhanced North American
   Benchmark Lexicon), which its authors placed in the public domain.
 
-- lists/newer.js and sources/newer.txt: written for this package, under the MIT License above.
+- lists/newer.js, sources/newer.txt and sources/rude.rot13.txt: written for this package, under the MIT License above.
 
 - lists/common.js, sources/common.txt and lists/everyday.js: made from the English list (en_50k) of
   FrequencyWords by Hermit Dave, https://github.com/hermitdave/FrequencyWords, whose
@@ -36,6 +36,6 @@ The word lists have their own terms:
   https://creativecommons.org/licenses/by-sa/4.0/. Changes: words with anything but the
   letters a to z, stray single letters and the pieces of split contractions were left
   out, and the counts were dropped. everyday.js has only the
-  words that are in ENABLE as well. These lists are under the same license. If you share a
+  words that are in ENABLE as well, less the rude ones. These lists are under the same license. If you share a
   changed copy, credit the source and keep that license; your own code and pages
   that merely use the lists are not affected.

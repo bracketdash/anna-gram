@@ -1,6 +1,6 @@
 /*!
- * Playset words v1.1.2: word lists for word games, and the code to search them.
- * https://github.com/bracketdash/playset · MIT License · (c) Michael Hatch
+ * Playset words v1.1.3: word lists for word games, and the code to search them.
+ * https://github.com/bracketdash/anna-gram · MIT License · (c) Michael Hatch
  * (The lists have their own licenses: see the README.)
  *
  * A Playset plugin. Load it with Playset, and each list you need, in any order:
@@ -22,12 +22,13 @@
  * It doesn't need Playset: alone it's the global PlaysetWords, and in Node
  *   const words = require("playset-words");
  *
- * The guide: https://bracketdash.github.io/playset/words.html
+ * The guide: https://bracketdash.github.io/anna-gram/guide.html
+ * This package is now anna-gram, and this is its last version under the old name.
  */
 (function (root) {
   "use strict";
 
-  const VERSION = "1.1.2";
+  const VERSION = "1.1.3";
 
   // Packed lists live here. Each list file adds itself, whether it loads before this file or after.
   const DATA = (root.PlaysetWordData = root.PlaysetWordData || {});

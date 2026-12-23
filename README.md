@@ -1,65 +1,26 @@
-# Playset words
+# playset-words is now AnnaGram
 
-Word lists for word games, packed small, and the code to search them. It's a [Playset](https://github.com/bracketdash/playset) plugin, and it works without Playset too, in a page, a worker or Node.
+This package has been renamed to **[`anna-gram`](https://www.npmjs.com/package/anna-gram)**. New work happens there: **[the site](https://bracketdash.github.io/anna-gram/)** · **[the guide](https://bracketdash.github.io/anna-gram/guide.html)** · **[the repo](https://github.com/bracketdash/anna-gram)**
 
-**[The docs](https://bracketdash.github.io/playset/words.html)**
+This is the last version of `playset-words`. It's the same code as 1.1.2, so anything that uses it keeps working, but it won't get fixes or new features.
 
-```html
-<script src="playset.js" defer></script>
-<script src="playset-words.js" defer></script>
-```
-
-```js
-const words = Playset.words; // or PlaysetWords, without Playset
-
-await words.load("enable"); // fetched from lists/ beside the script, once
-words.isWord("zebra"); // true
-words.match("h?ll?"); // ["hallo", "hello", "hills", …]
-words.anagrams("tinsel"); // ["elints", "enlist", "inlets", "listen", "silent", "tinsel", …]
-words.startingWith("quiz"); // ["quiz", "quizmaster", …]
-```
-
-With npm it's the `playset-words` package:
+## Moving over
 
 ```sh
-npm install playset-words
+npm uninstall playset-words
+npm install anna-gram
 ```
 
-```js
-import words from "playset-words"; // in Node, a list loads itself when first used
-```
+| Before                                                          | After                                                      |
+| --------------------------------------------------------------- | ---------------------------------------------------------- |
+| `import words from "playset-words"`                             | `import words from "anna-gram"`                            |
+| `import "playset-words/playset"` (types)                        | `import "anna-gram/playset"`                               |
+| `https://cdn.jsdelivr.net/npm/playset-words@1/playset-words.js` | `https://cdn.jsdelivr.net/npm/anna-gram@1/anna-gram.js`    |
+| `https://cdn.jsdelivr.net/npm/playset-words@1/lists/enable.js`  | `https://cdn.jsdelivr.net/npm/anna-gram@1/lists/enable.js` |
+| `PlaysetWords`                                                  | `AnnaGram`                                                 |
+| `npx playset-words pack animals.txt`                            | `npx anna-gram pack animals.txt`                           |
 
-## The lists
-
-| List     | Words                                 | Size   | Source                                                                                               |
-| -------- | ------------------------------------- | ------ | ---------------------------------------------------------------------------------------------------- |
-| `enable` | About 173,000, in alphabetical order  | 490 KB | ENABLE, the list many word games use. Public domain.                                                 |
-| `common` | The 46,000 most used, most used first | 364 KB | [FrequencyWords](https://github.com/hermitdave/FrequencyWords) by Hermit Dave (en_50k), CC BY-SA 4.0 |
-
-Both are about 200 KB over the wire with gzip. Nothing is fetched until a page asks for a list.
-
-## Your own lists
-
-```js
-words.add("animals", ["cat", "dog", "emu"]);
-```
-
-or pack a text file (one word per line) into a file a page can load:
-
-```sh
-npx playset-words pack animals.txt     # writes animals.js
-npx playset-words unpack animals.js    # prints the words again
-```
-
-## In this folder
-
-| Path               | What it is                                                                             |
-| ------------------ | -------------------------------------------------------------------------------------- |
-| `playset-words.js` | The plugin. `playset-words.mjs` and `playset-words.d.ts` are its module form and types |
-| `lists/`           | The packed lists, one file each                                                        |
-| `sources/`         | The lists as plain text, one word per line (not in the npm package)                    |
-| `tools/pack.mjs`   | The `playset-words` tool                                                               |
-| `tools/build.mjs`  | Packs `sources/` into `lists/`: `npm run words` from the repo's root                   |
+Change the library and its lists together. `Playset.words` keeps its name, every function here works the same there, and list files you've packed with `playset-words` still load.
 
 ## License
 

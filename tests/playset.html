@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>AnnaGram tests: with Playset</title>
+    <!-- Loaded before Playset here, the awkward order: the plugin queues itself. -->
+    <script src="../anna-gram.js"></script>
+    <script src="../node_modules/playset/playset.js"></script>
+  </head>
+  <body>
+    <div id="log">Running…</div>
+    <script>
+      const results = { passed: 0, failed: 0, failures: [] };
+      const check = (name, ok, detail) => {
+        if (ok) results.passed++;
+        else {
+          results.failed++;
+          results.failures.push(name + (detail === undefined ? "" : " " + JSON.stringify(detail)));
+        }
+      };
+      document.addEventListener("DOMContentLoaded", async () => {
+        try {
+          check("it's the words plugin", Playset.has("words") && Playset.plugins.words.version === AnnaGram.version);
+          check("Playset.words is AnnaGram", Playset.words === AnnaGram);
+          await Playset.words.load("enable");
+          check(
+            "it fetches lists from beside its own file, not Playset's",
+            Playset.words.isWord("zebra") && Playset.words.base.endsWith("/lists/"),
+            Playset.words.base,
+          );
+        } catch (e) {
+          check("no errors", false, String(e && e.stack));
+        }
+        document.getElementById("log").textContent =
+          `${results.passed} passed, ${results.failed} failed\n` + results.failures.join("\n");
+        window.testResults = results;
+      });
+    </script>
+  </body>
+</html>

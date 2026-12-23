@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AnnaGram examples</title>
+    <meta name="description" content="Small pages built with AnnaGram, alone and with Playset." />
+    <meta name="theme-color" content="#e6efec" />
+    <script>
+      {
+        let t;
+        try {
+          t = localStorage.getItem("anna-gram-theme");
+        } catch (e) {}
+        document.documentElement.dataset.theme =
+          t || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      }
+    </script>
+    <link rel="icon" href="../assets/icon.svg" />
+    <link rel="stylesheet" href="../assets/site.css" />
+  </head>
+  <body>
+    <header class="top">
+      <div class="wrap">
+        <a class="brand" href="../index.html">AnnaGram</a>
+        <nav aria-label="Pages">
+          <a href="../guide.html">Guide</a><a href="../examples/index.html" aria-current="page">Examples</a
+          ><a href="https://github.com/bracketdash/anna-gram">GitHub</a>
+        </nav>
+      </div>
+    </header>
+    <main class="wrap prose">
+      <h1>Examples</h1>
+      <p class="lede">Each is one page with no build step: view its source to see how it’s made.</p>
+      <ul class="examples">
+        <li>
+          <a href="letter-grid.html"
+            ><strong>Letter Grid</strong>Every word hiding in sixteen letters. Pick one to see its path.<span
+              >The library alone</span
+            ></a
+          >
+        </li>
+        <li>
+          <a href="word-hunt.html"
+            ><strong>Word Hunt</strong>A daily game: seven letters, and every word they make.<span
+              >With Playset</span
+            ></a
+          >
+        </li>
+      </ul>
+    </main>
+    <footer class="wrap footer">
+      <p>
+        <a href="../index.html">AnnaGram</a> · <a href="https://github.com/bracketdash/anna-gram">GitHub</a> ·
+        <a href="https://bracketdash.github.io/playset/">Playset</a> ·
+        <a href="https://bracketdash.github.io/minnie-max/">MinnieMax</a>
+      </p>
+    </footer>
+    <script src="../assets/theme.js"></script>
+    <script src="../../anna-gram.js"></script>
+  </body>
+</html>

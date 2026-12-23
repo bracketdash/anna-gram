@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AnnaGram: word lists for word games, and the tools to search and make them</title>
+    <meta
+      name="description"
+      content="Word lists packed small, with fast searches for word games, helpers and solvers: patterns, anagrams, ladders, letter grids and spelling suggestions. Browser and Node, no dependencies."
+    />
+    <meta name="theme-color" content="#e6efec" />
+    <script>
+      {
+        let t;
+        try {
+          t = localStorage.getItem("anna-gram-theme");
+        } catch (e) {}
+        document.documentElement.dataset.theme =
+          t || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      }
+    </script>
+    <link rel="icon" href="assets/icon.svg" />
+    <link rel="stylesheet" href="assets/site.css" />
+  </head>
+  <body>
+    <header class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <p class="eyebrow">AnnaGram <span id="version">1</span></p>
+          <h1>The word half of your word game.</h1>
+          <p class="lede">
+            Word lists packed small, fast ways to search them, and command line tools to make your own. For word games,
+            and for the helpers and solvers that go with them.
+          </p>
+          <div class="actions">
+            <a class="button primary" href="guide.html">Read the guide</a
+            ><a class="button" href="examples/index.html">See the examples</a
+            ><a class="button" href="https://github.com/bracketdash/anna-gram">View on GitHub</a>
+          </div>
+          <ul class="facts">
+            <li>No dependencies</li>
+            <li>No build step</li>
+            <li>Browser and Node</li>
+            <li>Typed</li>
+          </ul>
+        </div>
+        <div class="tiles" aria-hidden="true">
+          <span>A</span><span>N</span><span>N</span><span>A</span><span>G</span><span>R</span><span>A</span
+          ><span>M</span>
+        </div>
+      </div>
+    </header>
+    <main>
+      <section class="wrap" aria-labelledby="try">
+        <h2 id="try">Try it</h2>
+        <p>
+          Fill in any of these. Every answer comes from one call to <code>find</code>, over 173,000 words, as you type.
+        </p>
+        <div class="panel">
+          <form id="clues" class="fields" autocomplete="off">
+            <label
+              >Pattern, ? for a blank<input name="pattern" autocapitalize="off" spellcheck="false" placeholder="?r?n?"
+            /></label>
+            <label
+              >Your letters, ? for a blank<input
+                name="tiles"
+                autocapitalize="off"
+                spellcheck="false"
+                placeholder="tinsel"
+            /></label>
+            <label>Has these letters<input name="including" autocapitalize="off" spellcheck="false" /></label>
+            <label>Has none of these<input name="without" autocapitalize="off" spellcheck="false" /></label>
+            <label>Starts with<input name="starts" autocapitalize="off" spellcheck="false" /></label>
+            <label
+              >Order<select name="sort">
+                <option value="known">Best known first</option>
+                <option value="longest">Longest first</option>
+                <option value="az">A to Z</option>
+              </select></label
+            >
+          </form>
+          <div class="answer">
+            <p id="said" role="status">Loading the word lists…</p>
+            <ul class="words" id="found" aria-label="Words that fit"></ul>
+          </div>
+          <pre id="call" tabindex="0"><code> </code></pre>
+        </div>
+      </section>
+      <section class="band" aria-labelledby="what">
+        <div class="wrap">
+          <h2 id="what">What’s in it</h2>
+          <div class="cards">
+            <article>
+              <h3>Lists, ready to use</h3>
+              <p>
+                173,000 words for word games, the 46,000 most used in order, the everyday words found in both, and newer
+                words such as QI and ZA. A page fetches only the lists it asks for.
+              </p>
+            </article>
+            <article>
+              <h3>Searches for real puzzles</h3>
+              <p>
+                Patterns, tiles with blanks, spelling-bee letters, word ladders, letter grids, coded words, hooks, and
+                green-and-yellow guesses.
+              </p>
+            </article>
+            <article>
+              <h3>Help for typos</h3>
+              <p><code>closest</code> finds the nearest words to a misspelled one, for a kind “did you mean?”</p>
+            </article>
+            <article>
+              <h3>Tries for solvers</h3>
+              <p>
+                Each list is also a flat trie in typed arrays, so a solver of your own can walk millions of steps
+                without slowing down.
+              </p>
+            </article>
+            <article>
+              <h3>Tools for your own lists</h3>
+              <p>Clean, combine, filter, rank, count and pack word lists from the command line or a Node script.</p>
+            </article>
+            <article>
+              <h3>Alone, or with Playset</h3>
+              <p>
+                It’s one plain file. On a page with <a href="https://bracketdash.github.io/playset/">Playset</a>, it’s
+                <code>Playset.words</code> as well, with nothing to set up.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+      <section class="wrap" aria-labelledby="start">
+        <h2 id="start">Get started</h2>
+        <pre
+          tabindex="0"
+        ><code>&lt;script src=&quot;https://cdn.jsdelivr.net/npm/anna-gram@1/anna-gram.js&quot;&gt;&lt;/script&gt;
+&lt;script&gt;
+  AnnaGram.load(&quot;enable&quot;).then(() =&gt; {
+    AnnaGram.isWord(&quot;zebra&quot;); <span class="c">// true</span>
+    AnnaGram.anagrams(&quot;tinsel&quot;); <span class="c">// [&quot;elints&quot;, &quot;enlist&quot;, &quot;inlets&quot;, &quot;listen&quot;, …]</span>
+    AnnaGram.ladder(&quot;cold&quot;, &quot;warm&quot;); <span class="c">// [&quot;cold&quot;, &quot;wold&quot;, &quot;word&quot;, &quot;ward&quot;, &quot;warm&quot;]</span>
+  });
+&lt;/script&gt;</code></pre>
+        <p>Or <code>npm install anna-gram</code>. The <a href="guide.html">guide</a> has the rest.</p>
+      </section>
+    </main>
+    <footer class="wrap footer">
+      <p>
+        <a href="index.html">AnnaGram</a> · <a href="https://github.com/bracketdash/anna-gram">GitHub</a> ·
+        <a href="https://bracketdash.github.io/playset/">Playset</a> ·
+        <a href="https://bracketdash.github.io/minnie-max/">MinnieMax</a>
+      </p>
+    </footer>
+    <script src="assets/theme.js"></script>
+    <script src="../anna-gram.js"></script>
+    <script src="assets/site.js"></script>
+  </body>
+</html>

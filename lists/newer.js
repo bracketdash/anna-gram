@@ -1,0 +1,2 @@
+/* Words that word games have taken in since ENABLE was made (MIT): 93 words, packed by anna-gram. */
+(globalThis.AnnaGramData = globalThis.AnnaGramData || {})["newer"] = "{baristAS7itcoiNS7linGS4oGgeD1RS3inG4S4romancES9chillaX7dAS3emaiLeD2inG3S4OjIS3S3W2facepalMS8ES3gIS2ooglED1S2inG8hashtaGS8ixnaY5judgY5kIS3macchiatOS9ojitOS7oI1K2paninIS6hOS3OdcasTS6S2wNS4qapiKS5IgonGS5S3schmutZ6elfiES6rirachAS8udokUS7tES1xteD5werKeD2inG3S6vapED1S2inG5loGS5websitES7ikIS5yowzA5zAS2eN2uZ4";

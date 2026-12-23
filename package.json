@@ -1,55 +1,66 @@
 {
-  "name": "playset-words",
-  "version": "1.1.2",
-  "description": "Word lists for word games, packed small, with lookups: is it a word, pattern matches, anagrams, prefixes. A Playset plugin that also works alone.",
+  "name": "anna-gram",
+  "version": "1.0.0",
+  "description": "Word lists for word games, packed small, and the tools to search and make them: patterns, anagrams, ladders, letter grids, spelling suggestions and more. Works alone, in a page or Node, and as a Playset plugin.",
   "keywords": [
     "word-list",
+    "wordlist",
     "words",
     "dictionary",
     "trie",
     "anagram",
+    "word-ladder",
     "word-games",
+    "solver",
+    "crossword",
+    "spelling",
     "puzzles",
-    "playset",
-    "playset-plugin"
+    "playset-plugin",
+    "no-build"
   ],
-  "homepage": "https://bracketdash.github.io/playset/words.html",
-  "bugs": "https://github.com/bracketdash/playset/issues",
+  "homepage": "https://bracketdash.github.io/anna-gram/",
+  "bugs": "https://github.com/bracketdash/anna-gram/issues",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/bracketdash/playset.git",
-    "directory": "plugins/words"
+    "url": "git+https://github.com/bracketdash/anna-gram.git"
   },
   "license": "(MIT AND CC-BY-SA-4.0)",
   "author": "Michael Hatch",
-  "main": "playset-words.js",
-  "module": "playset-words.mjs",
-  "types": "playset-words.d.ts",
-  "unpkg": "playset-words.js",
-  "jsdelivr": "playset-words.js",
+  "main": "anna-gram.js",
+  "module": "anna-gram.mjs",
+  "types": "anna-gram.d.ts",
+  "unpkg": "anna-gram.js",
+  "jsdelivr": "anna-gram.js",
   "bin": {
-    "playset-words": "tools/pack.mjs"
+    "anna-gram": "tools/cli.mjs"
   },
   "exports": {
     ".": {
-      "types": "./playset-words.d.ts",
-      "import": "./playset-words.mjs",
-      "require": "./playset-words.js"
+      "types": "./anna-gram.d.ts",
+      "import": "./anna-gram.mjs",
+      "require": "./anna-gram.js"
     },
     "./playset": {
       "types": "./playset.d.ts"
     },
-    "./playset-words.js": "./playset-words.js",
+    "./anna-gram.js": "./anna-gram.js",
     "./lists/*": "./lists/*",
-    "./package.json": "./package.json"
+    "./package.json": "./package.json",
+    "./tools": {
+      "types": "./tools/lists.d.mts",
+      "import": "./tools/lists.mjs"
+    }
   },
   "files": [
-    "playset-words.js",
-    "playset-words.mjs",
-    "playset-words.d.ts",
+    "anna-gram.js",
+    "anna-gram.mjs",
+    "anna-gram.d.ts",
     "playset.d.ts",
     "lists",
-    "tools/pack.mjs"
+    "tools/cli.mjs",
+    "tools/lists.mjs",
+    "tools/lists.d.mts",
+    "CHANGELOG.md"
   ],
   "sideEffects": true,
   "peerDependencies": {
@@ -62,5 +73,27 @@
   },
   "publishConfig": {
     "access": "public"
+  },
+  "engines": {
+    "node": ">=18.3"
+  },
+  "scripts": {
+    "start": "node tools/serve.mjs",
+    "test": "node tests/run.mjs",
+    "test:node": "node --test tests/words.test.mjs tests/search.test.mjs tests/tools.test.mjs tests/package.test.mjs",
+    "check:types": "tsc -p tests/types/tsconfig.json",
+    "lists": "node tools/build.mjs",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "site": "node tools/site.mjs",
+    "release": "release-it"
+  },
+  "devDependencies": {
+    "@release-it/keep-a-changelog": "^8.0.0",
+    "axe-core": "^4.14.1",
+    "playset": "^1.1.2",
+    "prettier": "^3.10.3",
+    "release-it": "^21.0.3",
+    "typescript": "^7.1.2"
   }
 }

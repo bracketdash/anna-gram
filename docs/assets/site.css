@@ -1,0 +1,745 @@
+/* The AnnaGram site: letter-tile cream and deep teal.
+   Light or dark comes from data-theme on <html>: the line in <head> sets it before the page
+   paints, from the switch's saved choice or else the device's setting. */
+:root {
+  color-scheme: light;
+  --bg: #f7f6f1;
+  --cream: #e6efec;
+  --surface: #ffffff;
+  --surface-2: #eef3f1;
+  --surface-3: #d9e5e1;
+  --ink: #1c2a28;
+  --text: #3a4a47;
+  --muted: #5a6a67;
+  --line: #d5dfdb;
+  --line-strong: #b5c5c0;
+  --accent: #0d6b61;
+  --accent-press: #09544c;
+  --accent-soft: #cfe6e1;
+  --accent-text: #0b5f56;
+  --tile: #f3ddb0;
+  --tile-edge: #d2b06f;
+  --tile-ink: #33260f;
+  --code-bg: #1c2a28;
+  --code-text: #e3edea;
+  --code-comment: #9ab3ad;
+  --radius: 14px;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #131b1a;
+  --cream: #1a2523;
+  --surface: #202c2a;
+  --surface-2: #283633;
+  --surface-3: #32433f;
+  --ink: #ecf4f2;
+  --text: #cddad6;
+  --muted: #9fb0ab;
+  --line: #31403d;
+  --line-strong: #465955;
+  --accent: #5cc4b4;
+  --accent-press: #83d6c9;
+  --accent-soft: #1f4640;
+  --accent-text: #6fd0c1;
+  --tile: #dcc18a;
+  --tile-edge: #a58648;
+  --code-bg: #0c1211;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font:
+    17px/1.6 system-ui,
+    -apple-system,
+    "Segoe UI",
+    Roboto,
+    sans-serif;
+  margin: 0;
+}
+
+a {
+  color: var(--accent-text);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+}
+
+a:hover {
+  color: var(--accent-press);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+h1,
+h2,
+h3 {
+  color: var(--ink);
+  line-height: 1.2;
+}
+
+h2 {
+  font-size: 30px;
+  margin: 0 0 16px;
+}
+
+h3 {
+  font-size: 19px;
+  margin: 28px 0 8px;
+}
+
+code {
+  font-family: ui-monospace, "Cascadia Code", Consolas, Menlo, monospace;
+  font-size: 0.88em;
+}
+
+:not(pre) > code {
+  background: var(--cream);
+  border-radius: 5px;
+  color: var(--ink);
+  overflow-wrap: anywhere; /* a long URL wraps on a phone instead of running off the page */
+  padding: 1px 5px;
+}
+
+.wrap {
+  margin: 0 auto;
+  max-width: 1040px;
+  padding: 64px 20px;
+}
+
+.small {
+  color: var(--muted);
+  font-size: 15px;
+}
+
+/* ---------- the hero ---------- */
+
+.hero {
+  background: var(--cream);
+  border-bottom: 1px solid var(--line);
+  position: relative;
+}
+
+/* The light / dark / system switch, added by theme.js at the top right of the header. */
+.theme-toggle {
+  align-items: center;
+  background: transparent;
+  border: 0;
+  border-radius: 10px;
+  color: var(--muted);
+  cursor: pointer;
+  display: flex;
+  height: 40px;
+  justify-content: center;
+  padding: 0;
+  position: absolute;
+  right: 12px;
+  top: 12px;
+  transition:
+    background-color 140ms ease,
+    color 140ms ease;
+  width: 40px;
+}
+
+.theme-toggle svg {
+  height: 20px;
+  width: 20px;
+}
+
+.theme-toggle:hover {
+  background: var(--surface-3);
+  color: var(--ink);
+}
+
+/* Its tooltip, under the button on hover (with a mouse) and keyboard focus: "Light mode — click for dark". */
+.theme-toggle::after {
+  background: var(--ink);
+  border-radius: 8px;
+  box-shadow: 0 6px 16px rgb(0 0 0 / 0.18);
+  color: var(--bg);
+  content: attr(data-tip);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.3;
+  opacity: 0;
+  padding: 5px 9px;
+  pointer-events: none;
+  position: absolute;
+  right: 0;
+  top: calc(100% + 6px);
+  transform: translateY(-3px);
+  transition:
+    opacity 140ms ease,
+    transform 140ms ease,
+    visibility 0s linear 140ms;
+  visibility: hidden;
+  white-space: nowrap;
+  z-index: 30;
+}
+
+.theme-toggle:focus-visible::after {
+  opacity: 1;
+  transform: none;
+  transition-delay: 0s;
+  visibility: visible;
+}
+
+@media (hover: hover) {
+  .theme-toggle:hover::after {
+    opacity: 1;
+    transform: none;
+    transition-delay: 150ms;
+    visibility: visible;
+  }
+}
+
+.hero-grid {
+  align-items: center;
+  display: grid;
+  gap: 40px;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 340px);
+}
+
+.eyebrow {
+  color: var(--accent-text);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  margin: 0 0 8px;
+  text-transform: uppercase;
+}
+
+h1 {
+  font-size: clamp(34px, 5vw, 52px);
+  letter-spacing: -0.02em;
+  margin: 0 0 16px;
+}
+
+.lede {
+  font-size: 19px;
+  margin: 0 0 28px;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.button {
+  align-items: center;
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: 10px;
+  color: var(--ink);
+  cursor: pointer;
+  display: inline-flex;
+  font: inherit;
+  font-weight: 600;
+  min-height: 46px;
+  padding: 0 20px;
+  text-decoration: none;
+}
+
+.button:hover {
+  background: var(--surface-2);
+  color: var(--ink);
+}
+
+.button.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+.button.primary:hover {
+  background: var(--accent-press);
+  border-color: var(--accent-press);
+  color: #fff;
+}
+
+:root[data-theme="dark"] .button.primary,
+:root[data-theme="dark"] .button.primary:hover {
+  color: #131b1a;
+}
+
+.facts {
+  color: var(--text);
+  display: flex;
+  flex-wrap: wrap;
+  font-size: 15px;
+  gap: 6px 18px;
+  list-style: none;
+  margin: 24px 0 0;
+  padding: 0;
+}
+
+.facts li::before {
+  color: var(--accent);
+  content: "● ";
+  font-size: 10px;
+  vertical-align: 2px;
+}
+
+/* ---------- the demo ---------- */
+
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(4, 56px);
+  gap: 6px;
+  justify-content: center;
+}
+
+.tiles span,
+.cell {
+  align-items: center;
+  background: var(--tile);
+  border-radius: 9px;
+  box-shadow: inset 0 -4px 0 var(--tile-edge);
+  color: var(--tile-ink);
+  display: inline-flex;
+  font-size: 32px;
+  font-weight: 700;
+  height: 62px;
+  justify-content: center;
+  line-height: 1;
+  padding-bottom: 4px;
+  width: 56px;
+}
+
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 20px;
+}
+
+.fields {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+}
+
+.fields label {
+  color: var(--ink);
+  display: block;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.fields input,
+.fields select {
+  background: var(--bg);
+  border: 1px solid var(--muted);
+  border-radius: 9px;
+  color: var(--ink);
+  display: block;
+  font:
+    400 17px system-ui,
+    sans-serif;
+  height: 44px;
+  margin-top: 5px;
+  padding: 0 12px;
+  width: 100%;
+}
+
+.answer {
+  min-height: 150px;
+  padding-top: 16px;
+}
+
+.answer p {
+  margin: 0 0 10px;
+}
+
+.words {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.words li,
+.words button {
+  background: var(--surface-2);
+  border: 1px solid transparent;
+  border-radius: 7px;
+  color: var(--ink);
+  font:
+    500 16px/1.4 system-ui,
+    sans-serif;
+  padding: 4px 10px;
+}
+
+.words button {
+  cursor: pointer;
+  min-height: 32px;
+}
+
+.words li:has(button) {
+  background: none;
+  border: 0;
+  padding: 0;
+}
+
+.words button[aria-pressed="true"] {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+}
+
+/* The letter grid example. */
+.letters {
+  display: grid;
+  gap: 8px;
+  grid-template-columns: repeat(4, 64px);
+  justify-content: center;
+  margin: 0 0 20px;
+}
+
+.cell {
+  border: 0;
+  font-family: inherit;
+  height: 64px;
+  padding: 0 0 4px;
+  text-align: center;
+  text-transform: uppercase;
+  width: 64px;
+}
+
+.cell.on {
+  background: var(--accent);
+  box-shadow: none;
+  color: var(--bg);
+}
+
+/* ---------- bands, cards and code ---------- */
+
+.band {
+  background: var(--cream);
+  border-bottom: 1px solid var(--line);
+  border-top: 1px solid var(--line);
+}
+
+.cards {
+  display: grid;
+  gap: 20px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.cards article {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 22px 22px 6px;
+}
+
+.cards h3 {
+  margin-top: 0;
+}
+
+.cards p {
+  font-size: 16px;
+}
+
+.code {
+  margin: 0 0 20px;
+  position: relative;
+}
+
+pre {
+  background: var(--code-bg);
+  border-radius: var(--radius);
+  color: var(--code-text);
+  line-height: 1.55;
+  margin: 0;
+  overflow-x: auto;
+  padding: 20px 22px;
+}
+
+pre .c {
+  color: var(--code-comment);
+}
+
+.copy {
+  background: rgb(255 255 255 / 0.1);
+  border: 1px solid rgb(255 255 255 / 0.2);
+  border-radius: 8px;
+  color: var(--code-text);
+  cursor: pointer;
+  font:
+    600 13px system-ui,
+    sans-serif;
+  padding: 6px 12px;
+  position: absolute;
+  right: 12px;
+  top: 12px;
+}
+
+.copy:hover {
+  background: rgb(255 255 255 / 0.18);
+}
+
+/* ---------- the docs ---------- */
+
+.docs {
+  padding-top: 0;
+}
+
+.docs h3 {
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 8px;
+}
+
+dl {
+  display: grid;
+  gap: 4px 28px;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  margin: 0;
+}
+
+dt,
+dd {
+  border-bottom: 1px dashed var(--line);
+  margin: 0;
+  padding: 10px 0;
+}
+
+dt code {
+  background: none;
+  color: var(--ink);
+  font-weight: 600;
+  padding: 0;
+}
+
+.opt {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.footer {
+  color: var(--muted);
+  padding-bottom: 40px;
+  padding-top: 32px;
+  text-align: center;
+}
+
+/* ---------- smaller screens ---------- */
+
+@media (max-width: 860px) {
+  .hero-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .wrap {
+    padding: 44px 16px;
+  }
+
+  .docs {
+    padding-top: 0;
+  }
+
+  .cards,
+  dl {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  dt {
+    border-bottom: 0;
+    padding-bottom: 0;
+  }
+
+  pre {
+    font-size: 14px;
+    padding: 18px 16px;
+  }
+
+  .copy {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
+
+/* The bar across the top of the guide and the examples page. */
+.top {
+  background: var(--cream);
+  padding: 14px 0;
+  position: relative;
+}
+
+.top .wrap {
+  align-items: center;
+  padding-bottom: 0;
+  padding-top: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 22px;
+  padding-right: 64px;
+}
+
+.top .brand {
+  align-items: center;
+  color: var(--ink);
+  display: inline-flex;
+  font-weight: 700;
+  gap: 10px;
+  text-decoration: none;
+}
+
+.top nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+}
+
+.top nav a {
+  padding: 6px 0;
+}
+
+.top nav a[aria-current="page"] {
+  color: var(--ink);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.top .theme-toggle {
+  top: 12px;
+}
+
+/* The guide: long-form text. */
+.prose {
+  max-width: 820px;
+  padding-bottom: 48px;
+  padding-top: 32px;
+}
+
+.prose h2 {
+  border-top: 1px solid var(--line);
+  margin-top: 48px;
+  padding-top: 28px;
+  scroll-margin-top: 16px;
+}
+
+.prose h3 {
+  scroll-margin-top: 16px;
+}
+
+.prose pre {
+  margin: 0 0 20px;
+}
+
+.prose .table {
+  margin: 0 0 20px;
+  overflow-x: auto;
+}
+
+.prose table {
+  border-collapse: collapse;
+  font-size: 15px;
+  min-width: 100%;
+}
+
+.prose th,
+.prose td {
+  border-bottom: 1px solid var(--line);
+  padding: 9px 10px;
+  text-align: left;
+  vertical-align: top;
+}
+
+.prose thead th {
+  color: var(--muted);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.prose tbody th {
+  font-weight: 400;
+}
+
+.contents {
+  columns: 2;
+  list-style: none;
+  margin: 16px 0 0;
+  padding: 0;
+}
+
+.contents a {
+  display: inline-block;
+  padding: 4px 0;
+}
+
+/* The examples: a card each. */
+.examples {
+  display: grid;
+  gap: 18px;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  list-style: none;
+  margin: 24px 0;
+  padding: 0;
+}
+
+.examples a {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  color: var(--text);
+  display: block;
+  height: 100%;
+  padding: 20px 22px;
+  text-decoration: none;
+}
+
+.examples a:hover {
+  border-color: var(--accent);
+}
+
+.examples strong {
+  color: var(--ink);
+  display: block;
+  font-size: 19px;
+  margin-bottom: 6px;
+}
+
+.examples span {
+  color: var(--muted);
+  display: block;
+  font-size: 14px;
+  margin-top: 10px;
+}
+
+@media (max-width: 600px) {
+  .contents {
+    columns: 1;
+  }
+}
+
+/* A list's name in a table stays in one piece. */
+.prose th code {
+  overflow-wrap: normal;
+  white-space: nowrap;
+}
+
+#call {
+  margin-top: 16px;
+}

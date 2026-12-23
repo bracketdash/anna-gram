@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>The AnnaGram guide</title>
+    <meta name="description" content="Every list, search and tool in AnnaGram, with examples." />
+    <meta name="theme-color" content="#e6efec" />
+    <script>
+      {
+        let t;
+        try {
+          t = localStorage.getItem("anna-gram-theme");
+        } catch (e) {}
+        document.documentElement.dataset.theme =
+          t || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      }
+    </script>
+    <link rel="icon" href="assets/icon.svg" />
+    <link rel="stylesheet" href="assets/site.css" />
+  </head>
+  <body>
+    <header class="top">
+      <div class="wrap">
+        <a class="brand" href="index.html">AnnaGram</a>
+        <nav aria-label="Pages">
+          <a href="guide.html" aria-current="page">Guide</a><a href="examples/index.html">Examples</a
+          ><a href="https://github.com/bracketdash/anna-gram">GitHub</a>
+        </nav>
+      </div>
+    </header>
+    <main class="wrap prose docs">
+      <h1>The guide</h1>
+      <p class="lede">Every list, search and tool, and what each is good for.</p>
+      <nav aria-label="On this page">
+        <ul class="contents">
+          <li><a href="#getting-started">Getting started</a></li>
+          <li><a href="#the-lists">The lists</a></li>
+          <li><a href="#looking-up">Looking words up</a></li>
+          <li><a href="#find">Search by any clue</a></li>
+          <li><a href="#ladders">One letter at a time</a></li>
+          <li><a href="#grids">Letters in a grid</a></li>
+          <li><a href="#codes">Codes and guesses</a></li>
+          <li><a href="#letters">Letters and points</a></li>
+          <li><a href="#your-own-lists">Your own lists</a></li>
+          <li><a href="#command-line">Tools for making lists</a></li>
+          <li><a href="#tries">Tries, for a solver of your own</a></li>
+          <li><a href="#packing">How lists are packed</a></li>
+          <li><a href="#with-playset">With Playset</a></li>
+        </ul>
+      </nav>
+      <h2 id="getting-started">Getting started</h2>
+      <p>
+        The library is one plain file, and each word list is a file of its own. Load the library, then ask for a list.
+        It’s fetched once, from <code>lists/</code> beside the script.
+      </p>
+      <pre
+        tabindex="0"
+      ><code>&lt;script src=&quot;https://cdn.jsdelivr.net/npm/anna-gram@1/anna-gram.js&quot;&gt;&lt;/script&gt;
+&lt;script&gt;
+  const words = AnnaGram;
+  words.load(&quot;enable&quot;).then(() =&gt; {
+    words.isWord(&quot;zebra&quot;); <span class="c">// true</span>
+  });
+&lt;/script&gt;</code></pre>
+      <p>To skip the wait, load a list with the page instead. Then every function works at once.</p>
+      <pre tabindex="0"><code>&lt;script src=&quot;anna-gram.js&quot; defer&gt;&lt;/script&gt;
+&lt;script src=&quot;lists/enable.js&quot; defer&gt;&lt;/script&gt;</code></pre>
+      <p>In Node, <code>npm install anna-gram</code>. A list loads itself the first time it’s used.</p>
+      <pre
+        tabindex="0"
+      ><code>import words from &quot;anna-gram&quot;; <span class="c">// or: const words = require(&quot;anna-gram&quot;);</span>
+words.anagrams(&quot;tinsel&quot;);</code></pre>
+      <p>
+        Most functions take a list’s name after the word, and use <code>"enable"</code> if you leave it out. A page
+        should fetch the lists it needs first; asking for one that isn’t there throws an error that says how to load it.
+      </p>
+      <h2 id="the-lists">The lists</h2>
+      <div class="table" tabindex="0" role="region" aria-label="The lists">
+        <table>
+          <thead>
+            <tr>
+              <th>List</th>
+              <th>Words</th>
+              <th>Order</th>
+              <th>Size</th>
+              <th>Terms</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row"><code>enable</code></th>
+              <td>172,823: ENABLE, a list made for word games</td>
+              <td>A to Z</td>
+              <td>490 KB</td>
+              <td>Public domain</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>common</code></th>
+              <td>46,675: the most used in English, names included</td>
+              <td>Most used first</td>
+              <td>364 KB</td>
+              <td>CC BY-SA 4.0</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>everyday</code></th>
+              <td>32,538: the ones in both</td>
+              <td>Most used first</td>
+              <td>268 KB</td>
+              <td>CC BY-SA 4.0</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>newer</code></th>
+              <td>93: words games have taken in since ENABLE, such as QI and ZA</td>
+              <td>A to Z</td>
+              <td>1 KB</td>
+              <td>MIT</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        <strong>Which one?</strong> Check guesses against <code>enable</code>, so a good word is never turned down. Pick
+        answers from <code>everyday</code>, so they’re words people know:
+        <code>words.list("everyday").slice(0, 8000)</code> is a gentle set. <code>everyday</code> comes from
+        <a href="https://github.com/hermitdave/FrequencyWords">FrequencyWords</a> by way of <code>common</code>, so both
+        need its credit.
+      </p>
+      <p>
+        No list here is a tournament list. The official ones are copyrighted. If you or your players have a copy,
+        <a href="#your-own-lists"><code>fromText</code></a> reads it.
+      </p>
+      <dl>
+        <dt><code>load(name, url)</code></dt>
+        <dd>
+          Fetches a list if it isn’t here yet, and gives a promise of its words. <code>url</code> is for a list file of
+          your own. The box’s lists come from <code>base</code>, which you can change.
+        </dd>
+        <dt><code>list(name)</code></dt>
+        <dd>The words, as an array. It’s kept, so make a copy before you change it.</dd>
+        <dt><code>has(name), names()</code></dt>
+        <dd>Whether a list is loaded, and which ones are.</dd>
+        <dt><code>BUILT_IN</code></dt>
+        <dd>The names of the four lists in the box.</dd>
+      </dl>
+      <h2 id="looking-up">Looking words up</h2>
+      <dl>
+        <dt><code>isWord(word, name)</code></dt>
+        <dd>Whether it’s in the list, in any case.</dd>
+        <dt><code>match(&quot;h?ll?&quot;, name)</code></dt>
+        <dd>The words that fit a pattern. <code>_</code> and <code>.</code> work as blanks too.</dd>
+        <dt><code>anagrams(&quot;tinsel&quot;, name, { min, max })</code></dt>
+        <dd>The words your letters make, longest first. <code>?</code> is a blank tile.</dd>
+        <dt><code>startingWith(&quot;quiz&quot;, name, { limit })</code></dt>
+        <dd>For suggestions as someone types.</dd>
+        <dt><code>closest(&quot;recieve&quot;, name, { limit: 5, distance: 2 })</code></dt>
+        <dd>
+          The nearest words to a typo. Adding, dropping, changing or swapping a letter is one step. With the
+          <code>common</code> list loaded, ties go to the best known word.
+        </dd>
+      </dl>
+      <pre tabindex="0"><code>if (!words.isWord(guess)) say(`Did you mean ${words.closest(guess)[0]}?`);</code></pre>
+      <h2 id="find">Search by any clue</h2>
+      <p>
+        <code>find(clues, name)</code> takes any mix of clues, and gives the words that fit them all. It walks a tree of
+        letters and drops a branch as soon as a clue rules it out, so most searches take a millisecond or so.
+      </p>
+      <pre
+        tabindex="0"
+      ><code>words.find({ pattern: &quot;?r?n?&quot;, without: &quot;ae&quot; }); <span class="c">// a crossword clue</span>
+words.find({ using: &quot;aeglnpt&quot;, including: &quot;g&quot;, min: 4 }); <span class="c">// a spelling bee with g in the middle</span>
+words.find({ tiles: &quot;retains?&quot;, contains: &quot;x&quot; }); <span class="c">// tiles, through a letter on the board</span>
+words.find({ length: 5, where: (w) =&gt; new Set(w).size === 5 }); <span class="c">// no letter twice</span></code></pre>
+      <dl>
+        <dt><code>pattern</code></dt>
+        <dd>The whole word, <code>?</code> for any letter.</dd>
+        <dt><code>starts, ends, contains</code></dt>
+        <dd>A piece of the word.</dd>
+        <dt><code>length, min, max</code></dt>
+        <dd>How many letters.</dd>
+        <dt><code>tiles</code></dt>
+        <dd>Made from these letters, each used at most once. <code>?</code> is a blank.</dd>
+        <dt><code>using</code></dt>
+        <dd>Made only of these letters, as often as you like.</dd>
+        <dt><code>including</code></dt>
+        <dd>Has all of these. Give a letter twice to need it twice.</dd>
+        <dt><code>without</code></dt>
+        <dd>Has none of these.</dd>
+        <dt><code>where</code></dt>
+        <dd>A check of your own, run last.</dd>
+        <dt><code>sort</code></dt>
+        <dd>
+          <code>"az"</code>, <code>"longest"</code>, <code>"shortest"</code>, or <code>"known"</code> for the best known
+          first (load <code>common</code> as well).
+        </dd>
+        <dt><code>limit</code></dt>
+        <dd>Stop after this many.</dd>
+      </dl>
+      <p>
+        <code>pick(clues, name, rng)</code> gives one of them at random. Pass a seeded <code>rng</code> and everyone
+        gets the same word that day.
+      </p>
+      <pre tabindex="0"><code>words.pick({ length: 5 }, &quot;everyday&quot;, rng);</code></pre>
+      <h2 id="ladders">One letter at a time</h2>
+      <dl>
+        <dt><code>neighbors(&quot;cold&quot;, name)</code></dt>
+        <dd>The words one letter away.</dd>
+        <dt><code>ladder(&quot;cold&quot;, &quot;warm&quot;, name, { where })</code></dt>
+        <dd>
+          A shortest way from one word to the other, or <code>null</code>. <code>where</code> turns down rungs, to keep
+          a ladder to words people know.
+        </dd>
+        <dt><code>hooks(&quot;lam&quot;, name)</code></dt>
+        <dd>The letters that fit <code>before</code> and <code>after</code> a word to make another.</dd>
+      </dl>
+      <pre tabindex="0"><code>const known = words.ranks(&quot;everyday&quot;);
+words.ladder(&quot;cold&quot;, &quot;warm&quot;, &quot;enable&quot;, { where: (w) =&gt; known.get(w) &lt; 10000 });</code></pre>
+      <h2 id="grids">Letters in a grid</h2>
+      <p>
+        <code>grid(cells, columns, name, { min: 3 })</code> finds every word you can spell by stepping between touching
+        cells, with each cell used once. Each comes with a <code>path</code> of cell numbers to light up.
+      </p>
+      <pre
+        tabindex="0"
+      ><code>words.grid([&quot;t&quot;, &quot;a&quot;, &quot;p&quot;, &quot;s&quot;], 2); <span class="c">// [{ word: &quot;past&quot;, path: [2, 1, 3, 0] }, …]</span></code></pre>
+      <p>
+        A cell can hold more than one letter (<code>"qu"</code>), or none. For a board of any other shape, give a list
+        of the cells that touch each cell in place of the number of columns.
+      </p>
+      <h2 id="codes">Codes and guesses</h2>
+      <dl>
+        <dt><code>shape(&quot;hello&quot;)</code></dt>
+        <dd>Which letters repeat: <code>"abccd"</code>.</dd>
+        <dt><code>sameShape(&quot;xqzzp&quot;, name)</code></dt>
+        <dd>The words a coded word could be, as in a cryptogram.</dd>
+        <dt><code>marks(guess, answer)</code></dt>
+        <dd>
+          A guess’s marks: <code>g</code> for right, <code>y</code> for a letter that’s elsewhere, <code>-</code> for
+          no. Repeated letters are counted properly.
+        </dd>
+        <dt><code>fitting([[&quot;crane&quot;, &quot;-y--g&quot;]], name)</code></dt>
+        <dd>The words that could still be the answer. It takes a list’s name or an array.</dd>
+      </dl>
+      <p>
+        To judge a coded phrase, <code>wordCosts({ ranked, contractions, all })</code> gives each word a cost, about how
+        surprising it is in bits. The reading with the lowest total is the likeliest. <code>CONTRACTIONS</code> has
+        words such as DON’T, and <code>LETTER_FREQ</code> how often each letter turns up in English.
+      </p>
+      <h2 id="letters">Letters and points</h2>
+      <dl>
+        <dt><code>clean(text, { blanks, max })</code></dt>
+        <dd>Just the letters of what someone typed, in lowercase. With <code>blanks</code>, <code>?</code> stays.</dd>
+        <dt><code>mask(word), maskSize(mask)</code></dt>
+        <dd>
+          A bit for each letter, to compare sets of letters fast. <code>!(mask(word) &amp; ~mask(allowed))</code> means
+          the word uses only allowed letters.
+        </dd>
+        <dt><code>ranks(name)</code></dt>
+        <dd>A Map of each word’s place in a list. In <code>common</code>, that’s how well known it is.</dd>
+        <dt><code>points(word, values)</code></dt>
+        <dd>
+          What the letters score, by <code>LETTER_POINTS</code> or 26 numbers of your own. <code>LETTER_TILES</code> has
+          how many of each tile there are.
+        </dd>
+        <dt><code>stats(name)</code></dt>
+        <dd>
+          How many words, of which lengths, and which letters they use, start with and end with. Handy for choosing a
+          first guess, or for balancing a bag of tiles.
+        </dd>
+      </dl>
+      <h2 id="your-own-lists">Your own lists</h2>
+      <pre tabindex="0"><code>words.add(&quot;animals&quot;, [&quot;cat&quot;, &quot;dog&quot;, &quot;emu&quot;]);
+words.isWord(&quot;emu&quot;, &quot;animals&quot;); <span class="c">// true</span></code></pre>
+      <dl>
+        <dt><code>add(name, words)</code></dt>
+        <dd>Adds a list, or replaces one. It takes an array or packed text.</dd>
+        <dt><code>fromText(text, { min, max })</code></dt>
+        <dd>The words in a file a player picked: the first word on each line. Meanings after the word are skipped.</dd>
+        <dt><code>dictionary({ lists, allow, deny })</code></dt>
+        <dd>
+          Several lists as one, with house rules. It has <code>has(word)</code>, <code>words()</code>, and
+          <code>tries</code> and <code>denied</code> for a search of your own.
+        </dd>
+      </dl>
+      <pre
+        tabindex="0"
+      ><code>const dict = words.dictionary({ lists: [&quot;enable&quot;, &quot;newer&quot;], allow: [&quot;zoomer&quot;], deny: [&quot;aa&quot;] });
+dict.has(&quot;qi&quot;); <span class="c">// true</span></code></pre>
+      <p>
+        For a list a page loads, pack it into a file with the <a href="#command-line">command line tool</a>. Words must
+        be lowercase a to z to go in a trie; others are kept as plain, spaced text.
+      </p>
+      <h2 id="command-line">Tools for making lists</h2>
+      <p>
+        The npm package has a command line tool. A list can be the name of one in the box, a text file with a word on
+        each line, a packed <code>.js</code> file, or <code>-</code> for what’s piped in, so steps can be joined up.
+      </p>
+      <pre
+        tabindex="0"
+      ><code><span class="c"># From a rough file to a list a page can load, best known words first</span>
+npx anna-gram clean raw.txt --min 3 | npx anna-gram both everyday - --out mine.js
+
+<span class="c"># Every word your game might need a clue for</span>
+npx anna-gram count book.txt --min 5 | npx anna-gram both - enable --out book-words.txt</code></pre>
+      <dl>
+        <dt><code>pack, unpack</code></dt>
+        <dd>Text to a small <code>.js</code> file, and back.</dd>
+        <dt><code>clean</code></dt>
+        <dd>Lowercase, plain letters, one of each, sorted. É becomes e.</dd>
+        <dt><code>find</code></dt>
+        <dd>The same clues as in the library: <code>find enable --using aeglnpt --including g --min 4</code>.</dd>
+        <dt><code>any, both, without</code></dt>
+        <dd>Join lists, keep what they share, or take one from another.</dd>
+        <dt><code>rank</code></dt>
+        <dd>Put a list in order of how well known its words are.</dd>
+        <dt><code>count</code></dt>
+        <dd>The words in a book or other writing, most used first.</dd>
+        <dt><code>stats, anagrams, check</code></dt>
+        <dd>See what’s in a list: its make-up, its anagrams, and whether it has a word.</dd>
+      </dl>
+      <p>Run <code>npx anna-gram</code> for every option. The same steps are functions, for a script of your own:</p>
+      <pre tabindex="0"><code>import { writeFileSync } from &quot;node:fs&quot;;
+import { allOf, cleanWords, fileFor, readList } from &quot;anna-gram/tools&quot;;
+
+const list = allOf(readList(&quot;everyday&quot;), cleanWords(readList(&quot;raw.txt&quot;)));
+writeFileSync(&quot;mine.js&quot;, fileFor(&quot;mine&quot;, list, &quot;spaced&quot;, &quot;Words for my game&quot;));</code></pre>
+      <p>
+        It exports <code>readWords</code>, <code>readList</code>, <code>cleanWords</code>, <code>anyOf</code>,
+        <code>allOf</code>, <code>without</code>, <code>rankBy</code>, <code>countWords</code>,
+        <code>anagramSets</code>, <code>fileFor</code> and <code>listsIn</code>.
+      </p>
+      <h2 id="tries">Tries, for a solver of your own</h2>
+      <p>
+        When the searches here aren’t enough, walk the list yourself. <code>trie(name)</code> gives it as a flat trie:
+        typed arrays with a number for each node, and node 0 as the root.
+      </p>
+      <pre tabindex="0"><code>const t = words.trie(&quot;enable&quot;);
+(function walk(node, sofar) {
+  if (t.end[node]) console.log(sofar);
+  for (let c = t.child[node]; c &gt;= 0; c = t.next[c]) {
+    walk(c, sofar + String.fromCharCode(97 + t.letter[c]));
+  }
+})(t.step(0, 16), &quot;q&quot;); <span class="c">// every word that starts with q</span></code></pre>
+      <dl>
+        <dt><code>t.step(node, l)</code></dt>
+        <dd>The child for a letter (0 for a to 25 for z), or -1.</dd>
+        <dt><code>t.find(word), t.has(word)</code></dt>
+        <dd>The node where a word ends, or -1; and whether it’s a word.</dd>
+        <dt><code>compileTrie(packed(name), { parents: true })</code></dt>
+        <dd>
+          A trie that also knows each node’s <code>parent</code>, <code>depth</code> and <code>mask</code> of letters,
+          for searches that work from the ends of words.
+        </dd>
+      </dl>
+      <h2 id="packing">How lists are packed</h2>
+      <dl>
+        <dt><code>pack(words, format), unpack(packed)</code></dt>
+        <dd>
+          <code>"trie"</code> is smallest for most lists. <code>"columns"</code> suits words all of one length.
+          <code>"spaced"</code> is plain text, and keeps the order.
+        </dd>
+        <dt><code>formatOf(packed), packed(name)</code></dt>
+        <dd>How some packed text is packed, and a list’s packed text.</dd>
+        <dt><code>encodeTrie, parseTrie, trieWords</code></dt>
+        <dd>The trie format on its own. <code>parseTrie</code> gives nested objects.</dd>
+        <dt><code>encodeColumns, decodeColumns</code></dt>
+        <dd>The column format on its own.</dd>
+      </dl>
+      <h2 id="with-playset">With Playset</h2>
+      <p>
+        With <a href="https://bracketdash.github.io/playset/">Playset</a> on the page, before or after, this registers
+        itself as the <code>words</code> plugin. <code>Playset.words</code> is then the same object as
+        <code>AnnaGram</code>. Nothing else changes, and nothing here needs Playset.
+      </p>
+      <pre
+        tabindex="0"
+      ><code>&lt;script src=&quot;https://cdn.jsdelivr.net/npm/playset@1/playset.js&quot; defer&gt;&lt;/script&gt;
+&lt;script src=&quot;https://cdn.jsdelivr.net/npm/anna-gram@1/anna-gram.js&quot; defer&gt;&lt;/script&gt;</code></pre>
+      <p>
+        With npm, importing <code>playset</code> and <code>anna-gram</code> does the same. If you’d rather do it by
+        hand, <code>Playset.use(words.plugin)</code>. Its <code>version</code> is <code>words.version</code>. For types,
+        add <code>import "anna-gram/playset"</code> and <code>Playset.words</code> is typed. The library itself is typed
+        already.
+      </p>
+    </main>
+    <footer class="wrap footer">
+      <p>
+        <a href="index.html">AnnaGram</a> · <a href="https://github.com/bracketdash/anna-gram">GitHub</a> ·
+        <a href="https://bracketdash.github.io/playset/">Playset</a> ·
+        <a href="https://bracketdash.github.io/minnie-max/">MinnieMax</a>
+      </p>
+    </footer>
+    <script src="assets/theme.js"></script>
+    <script src="../anna-gram.js"></script>
+  </body>
+</html>

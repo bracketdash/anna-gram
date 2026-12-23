@@ -1,66 +1,65 @@
-# Playset words
+# AnnaGram
 
-Word lists for word games, packed small, and the code to search them. It's a [Playset](https://github.com/bracketdash/playset) plugin, and it works without Playset too, in a page, a worker or Node.
+Word lists for word games, packed small, with fast ways to search them and tools to make your own. For word games, and for the helpers and solvers that go with them.
 
-**[The docs](https://bracketdash.github.io/playset/words.html)**
+**[The site](https://bracketdash.github.io/anna-gram/)** · **[The guide](https://bracketdash.github.io/anna-gram/guide.html)** · **[Examples](https://bracketdash.github.io/anna-gram/examples/)**
+
+It's plain JavaScript with no dependencies and no build step, for a page, a worker or Node. On a page with [Playset](https://github.com/bracketdash/playset), it's also the plugin `Playset.words`.
 
 ```html
-<script src="playset.js" defer></script>
-<script src="playset-words.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/anna-gram@1/anna-gram.js"></script>
 ```
 
 ```js
-const words = Playset.words; // or PlaysetWords, without Playset
+const words = AnnaGram;
+await words.load("enable"); // 173,000 words, fetched once
 
-await words.load("enable"); // fetched from lists/ beside the script, once
 words.isWord("zebra"); // true
-words.match("h?ll?"); // ["hallo", "hello", "hills", …]
 words.anagrams("tinsel"); // ["elints", "enlist", "inlets", "listen", "silent", "tinsel", …]
-words.startingWith("quiz"); // ["quiz", "quizmaster", …]
+words.find({ using: "aeglnpt", including: "g", min: 4 }); // a spelling bee
+words.ladder("cold", "warm"); // ["cold", "wold", "word", "ward", "warm"]
+words.grid(["t", "a", "p", "s"], 2); // [{ word: "past", path: [2, 1, 3, 0] }, …]
+words.closest("recieve"); // ["receive", …]
 ```
 
-With npm it's the `playset-words` package:
+With npm, `npm install anna-gram`, then `import words from "anna-gram"`. In Node, a list loads itself when it's first used.
 
-```sh
-npm install playset-words
-```
+## What it does
 
-```js
-import words from "playset-words"; // in Node, a list loads itself when first used
-```
+| For                       | Functions                                                     |
+| ------------------------- | ------------------------------------------------------------- |
+| Looking words up          | `isWord`, `match`, `anagrams`, `startingWith`, `closest`      |
+| Searching by any clue     | `find`, `pick`                                                |
+| Word ladders and hooks    | `neighbors`, `ladder`, `hooks`                                |
+| Grids of letters          | `grid`                                                        |
+| Codes and guessing games  | `shape`, `sameShape`, `wordCosts`, `marks`, `fitting`         |
+| Letters, points and stats | `clean`, `mask`, `maskSize`, `ranks`, `points`, `stats`       |
+| Lists of your own         | `add`, `fromText`, `dictionary`, `pack`, `unpack`             |
+| Solvers of your own       | `trie`, a list as typed arrays you can walk millions of times |
 
 ## The lists
 
-| List     | Words                                 | Size   | Source                                                                                               |
-| -------- | ------------------------------------- | ------ | ---------------------------------------------------------------------------------------------------- |
-| `enable` | About 173,000, in alphabetical order  | 490 KB | ENABLE, the list many word games use. Public domain.                                                 |
-| `common` | The 46,000 most used, most used first | 364 KB | [FrequencyWords](https://github.com/hermitdave/FrequencyWords) by Hermit Dave (en_50k), CC BY-SA 4.0 |
+| List       | Words                                                        | Size   | Source                                                                                               |
+| ---------- | ------------------------------------------------------------ | ------ | ---------------------------------------------------------------------------------------------------- |
+| `enable`   | About 173,000, A to Z                                        | 490 KB | ENABLE, a list made for word games. Public domain.                                                   |
+| `common`   | The 46,000 most used, most used first                        | 364 KB | [FrequencyWords](https://github.com/hermitdave/FrequencyWords) by Hermit Dave (en_50k), CC BY-SA 4.0 |
+| `everyday` | The 32,000 in both, most used first                          | 268 KB | Made from `common`, so CC BY-SA 4.0                                                                  |
+| `newer`    | 93 words games have taken in since ENABLE, such as QI and ZA | 1 KB   | Written for this package. MIT.                                                                       |
 
-Both are about 200 KB over the wire with gzip. Nothing is fetched until a page asks for a list.
+A page fetches only the lists it asks for. The official tournament lists are copyrighted, so they aren't here. If you have a copy, `fromText` reads it.
 
-## Your own lists
-
-```js
-words.add("animals", ["cat", "dog", "emu"]);
-```
-
-or pack a text file (one word per line) into a file a page can load:
+## Tools for making lists
 
 ```sh
-npx playset-words pack animals.txt     # writes animals.js
-npx playset-words unpack animals.js    # prints the words again
+npx anna-gram clean raw.txt --min 3 | npx anna-gram both everyday - --out mine.js
 ```
 
-## In this folder
+That tidies a rough file, keeps the everyday words, and packs them into a file a page can load. There's also `find`, `any`, `without`, `rank`, `count`, `stats`, `anagrams`, `check`, `pack` and `unpack`: run `npx anna-gram` for the options. The same steps are functions in `anna-gram/tools`, for a Node script of your own.
 
-| Path               | What it is                                                                             |
-| ------------------ | -------------------------------------------------------------------------------------- |
-| `playset-words.js` | The plugin. `playset-words.mjs` and `playset-words.d.ts` are its module form and types |
-| `lists/`           | The packed lists, one file each                                                        |
-| `sources/`         | The lists as plain text, one word per line (not in the npm package)                    |
-| `tools/pack.mjs`   | The `playset-words` tool                                                               |
-| `tools/build.mjs`  | Packs `sources/` into `lists/`: `npm run words` from the repo's root                   |
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## License
 
-The code is MIT. The lists keep their own terms: `enable` is in the public domain, and `common` is CC BY-SA 4.0. See [LICENSE](LICENSE).
+The code is MIT, and so is `newer`. `enable` is in the public domain. `common` and `everyday` are CC BY-SA 4.0. See [LICENSE](LICENSE).

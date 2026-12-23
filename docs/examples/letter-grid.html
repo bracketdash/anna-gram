@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Letter Grid: an AnnaGram example</title>
+    <meta name="description" content="Type sixteen letters and see every word hiding in them, with its path." />
+    <meta name="theme-color" content="#e6efec" />
+    <script>
+      {
+        let t;
+        try {
+          t = localStorage.getItem("anna-gram-theme");
+        } catch (e) {}
+        document.documentElement.dataset.theme =
+          t || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      }
+    </script>
+    <link rel="icon" href="../assets/icon.svg" />
+    <link rel="stylesheet" href="../assets/site.css" />
+  </head>
+  <body>
+    <header class="top">
+      <div class="wrap">
+        <a class="brand" href="../index.html">AnnaGram</a>
+        <nav aria-label="Pages">
+          <a href="../guide.html">Guide</a><a href="../examples/index.html">Examples</a
+          ><a href="https://github.com/bracketdash/anna-gram">GitHub</a>
+        </nav>
+      </div>
+    </header>
+    <main class="wrap prose">
+      <h1>Letter Grid</h1>
+      <p>
+        Every word you can spell by stepping between touching letters. Change a letter, or pick a word to see its path.
+      </p>
+      <div class="panel">
+        <div class="letters" id="letters" role="group" aria-label="The letters"></div>
+        <div class="actions"><button type="button" class="button primary" id="shuffle">New letters</button></div>
+        <div class="answer">
+          <p id="said" role="status">Loading the word list…</p>
+          <ul class="words" id="found" aria-label="Words found"></ul>
+        </div>
+      </div>
+      <h2>How it’s made</h2>
+      <p>
+        <code>words.grid(letters, 4)</code> finds the words and their paths. New letters are drawn by
+        <code>LETTER_TILES</code>, how often each letter comes up in a set of tiles, so there are enough vowels.
+      </p>
+    </main>
+    <footer class="wrap footer">
+      <p>
+        <a href="../index.html">AnnaGram</a> · <a href="https://github.com/bracketdash/anna-gram">GitHub</a> ·
+        <a href="https://bracketdash.github.io/playset/">Playset</a> ·
+        <a href="https://bracketdash.github.io/minnie-max/">MinnieMax</a>
+      </p>
+    </footer>
+    <script src="../assets/theme.js"></script>
+    <script src="../../anna-gram.js"></script>
+    <script>
+      const words = AnnaGram;
+      const $ = (id) => document.getElementById(id);
+      const bag = words.LETTER_TILES.map((n, l) => String.fromCharCode(97 + l).repeat(n)).join("");
+      const cells = Array.from({ length: 16 }, (_, i) => {
+        const cell = Object.assign(document.createElement("input"), {
+          className: "cell",
+          maxLength: 2,
+          autocomplete: "off",
+          spellcheck: false,
+        });
+        cell.setAttribute("aria-label", `Row ${(i >> 2) + 1}, column ${(i % 4) + 1}`);
+        cell.addEventListener("input", search);
+        cell.addEventListener("focus", () => cell.select());
+        $("letters").append(cell);
+        return cell;
+      });
+
+      function deal(letters = Array.from(cells, () => bag[Math.floor(Math.random() * bag.length)])) {
+        cells.forEach((cell, i) => (cell.value = letters[i]));
+        search();
+      }
+
+      function light(path) {
+        cells.forEach((cell, i) => cell.classList.toggle("on", path.includes(i)));
+      }
+
+      function search() {
+        light([]);
+        if (!words.has("enable")) return;
+        const found = words.grid(
+          cells.map((cell) => cell.value),
+          4,
+        );
+        $("said").textContent =
+          found.length === 1 ? "1 word." : `${found.length} words${found.length > 60 ? ". The longest 60:" : "."}`;
+        $("found").replaceChildren(
+          ...found.slice(0, 60).map(({ word, path }) => {
+            const item = document.createElement("li");
+            const button = Object.assign(document.createElement("button"), { type: "button", textContent: word });
+            button.setAttribute("aria-pressed", "false");
+            button.addEventListener("click", () => {
+              for (const other of $("found").querySelectorAll("button"))
+                other.setAttribute("aria-pressed", String(other === button));
+              light(path);
+            });
+            item.append(button);
+            return item;
+          }),
+        );
+      }
+
+      $("shuffle").addEventListener("click", () => deal());
+      deal([..."tesaretlinsdaoer"]);
+      words.load("enable").then(search, () => ($("said").textContent = "The word list couldn't be loaded."));
+    </script>
+  </body>
+</html>

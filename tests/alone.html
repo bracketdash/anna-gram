@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>AnnaGram tests: alone</title>
+    <script src="../anna-gram.js"></script>
+  </head>
+  <body>
+    <div id="log">Running…</div>
+    <script>
+      const results = { passed: 0, failed: 0, failures: [] };
+      const check = (name, ok, detail) => {
+        if (ok) results.passed++;
+        else {
+          results.failed++;
+          results.failures.push(name + (detail === undefined ? "" : " " + JSON.stringify(detail)));
+        }
+      };
+      document.addEventListener("DOMContentLoaded", async () => {
+        try {
+          // words: nothing is loaded until asked for.
+          const words = AnnaGram;
+          check("words: works with no Playset on the page", !window.Playset && !!words);
+          check(
+            "words: no list is loaded with the page",
+            !words.has("enable") && words.names().length === 0,
+            words.names(),
+          );
+          check("words: it finds lists/ beside its own file", words.base.endsWith("/lists/"), words.base);
+          let threw = "";
+          try {
+            words.list("enable");
+          } catch (e) {
+            threw = e.message;
+          }
+          check(
+            "words: asking too soon says how to load it",
+            /Load lists\/enable\.js, or wait for AnnaGram\.load/.test(threw),
+            threw,
+          );
+          const both = await Promise.all([words.load("enable"), words.load("enable")]);
+          check(
+            "words: load fetches the list, once for two requests",
+            both[0] === both[1] &&
+              both[0].length > 170000 &&
+              document.querySelectorAll('script[src$="lists/enable.js"]').length === 1,
+          );
+          check(
+            "words: lookups work once it's loaded",
+            words.isWord("puzzle") &&
+              words.match("p?zzle").includes("puzzle") &&
+              words.anagrams("silent", "enable", { min: 6 }).includes("listen"),
+          );
+          check("words: a loaded list comes straight back", (await words.load("enable")) === words.list("enable"));
+          const own = await words.load("fruit", "fruit-list.js");
+          check("words: load takes the address of your own list", own.join() === "apple,fig,pear", own);
+          let missing = "";
+          await words.load("nowhere", "no-such-list.js").catch((e) => (missing = e.message));
+          check(
+            "words: a list that can't be fetched rejects, saying which",
+            /couldn't load the "nowhere" list from .*no-such-list\.js/.test(missing),
+            missing,
+          );
+          let wrong = "";
+          await words.load("vegetables", "fruit-list.js").catch((e) => (wrong = e.message));
+          check("words: so does a file that holds a different list", /isn't the "vegetables" list/.test(wrong), wrong);
+          await Promise.all([words.load("common"), words.load("everyday"), words.load("newer")]);
+          check(
+            "words: the other lists load too",
+            words.isWord("qi", "newer") && words.list("everyday").length > 30000,
+          );
+          check(
+            "words: searches work on the page",
+            words.find({ pattern: "h?ll?", sort: "known", limit: 1 })[0] === "hello",
+          );
+        } catch (e) {
+          check("no errors", false, String(e && e.stack));
+        }
+        document.getElementById("log").textContent =
+          `${results.passed} passed, ${results.failed} failed\n` + results.failures.join("\n");
+        window.testResults = results;
+      });
+    </script>
+  </body>
+</html>

@@ -26,3 +26,6 @@ AnnaGram began as `playset-words`, a plugin in the [Playset](https://github.com/
 ### Fixed
 
 - A spaced list keeps words with digits or symbols. `add("bots", ["r2d2", "c3po"])` came back as single letters, and words with `;` or a leading `{` could throw.
+
+[Unreleased]: https://github.com/bracketdash/anna-gram/compare/v1.0.0...HEAD
+[1.0.0]: https://github.com/bracketdash/anna-gram/releases/tag/v1.0.0

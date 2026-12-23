@@ -8,6 +8,7 @@ AnnaGram began as `playset-words`, a plugin in the [Playset](https://github.com/
 
 ### Added
 
+- **`Playset.AnnaGram`**, this library's name when Playset is on the page, from a plugin called `annagram`. It was `Playset.words`, from the `playset-words` days; that still works, so nothing breaks.
 - Docs: how to move over from `playset-words`, in the guide and the README.
 
 ## [1.0.0] - 2026-12-23

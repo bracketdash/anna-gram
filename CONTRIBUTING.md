@@ -27,7 +27,7 @@ The tools need Node 22 or newer and Chrome (set `CHROME` to its path if it isn't
 | Path                               | What it is                                                                    |
 | ---------------------------------- | ----------------------------------------------------------------------------- |
 | `anna-gram.js`, `anna-gram.mjs`    | The library, and its ES module wrapper                                        |
-| `anna-gram.d.ts`, `playset.d.ts`   | Its types, and the types for `Playset.words`                                  |
+| `anna-gram.d.ts`, `playset.d.ts`   | Its types, and the types for `Playset.AnnaGram`                               |
 | `sources/`, `lists/`               | The lists as plain text, and packed. Don't edit `lists/`: run `npm run lists` |
 | `tools/lists.mjs`, `tools/cli.mjs` | The list tools: `anna-gram/tools`, and the command line over them             |
 | `tools/build.mjs`                  | Which lists there are, and how each is made                                   |

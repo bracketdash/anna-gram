@@ -369,7 +369,7 @@ writeFileSync(&quot;mine.js&quot;, fileFor(&quot;mine&quot;, list, &quot;spaced&
       <h2 id="with-playset">With Playset</h2>
       <p>
         With <a href="https://bracketdash.github.io/playset/">Playset</a> on the page, before or after, this registers
-        itself as the <code>words</code> plugin. <code>Playset.words</code> is then the same object as
+        itself as the <code>annagram</code> plugin. <code>Playset.AnnaGram</code> is then the same object as
         <code>AnnaGram</code>. Nothing else changes, and nothing here needs Playset.
       </p>
       <pre
@@ -379,8 +379,8 @@ writeFileSync(&quot;mine.js&quot;, fileFor(&quot;mine&quot;, list, &quot;spaced&
       <p>
         With npm, importing <code>playset</code> and <code>anna-gram</code> does the same. If you’d rather do it by
         hand, <code>Playset.use(words.plugin)</code>. Its <code>version</code> is <code>words.version</code>. For types,
-        add <code>import "anna-gram/playset"</code> and <code>Playset.words</code> is typed. The library itself is typed
-        already.
+        add <code>import "anna-gram/playset"</code> and <code>Playset.AnnaGram</code> is typed. The library itself is
+        typed already.
       </p>
       <h2 id="from-playset-words">Coming from playset-words</h2>
       <p>
@@ -396,15 +396,18 @@ writeFileSync(&quot;mine.js&quot;, fileFor(&quot;mine&quot;, list, &quot;spaced&
           <strong>With script tags</strong>, load <code>anna-gram@1/anna-gram.js</code> in place of
           <code>playset-words@1/playset-words.js</code>, and its <code>lists/</code> along with it.
         </li>
-        <li><strong>Without Playset</strong>, the global <code>PlaysetWords</code> is now <code>AnnaGram</code>.</li>
+        <li>
+          <strong>In your code</strong>, <code>PlaysetWords</code> and <code>Playset.words</code> are now
+          <code>AnnaGram</code>.
+        </li>
         <li>
           <strong>On the command line</strong>, <code>npx playset-words pack</code> is now
           <code>npx anna-gram pack</code>.
         </li>
       </ul>
       <p>
-        <code>Playset.words</code> keeps its name, every function works as it did, and list files you’ve packed with
-        <code>playset-words</code> still load.
+        Every function works as it did, <code>Playset.words</code> still answers on pages that use it, and list files
+        you’ve packed with <code>playset-words</code> still load.
       </p>
     </main>
     <footer class="wrap footer">

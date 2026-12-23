@@ -4,7 +4,7 @@ Word lists for word games, packed small, with fast ways to search them and tools
 
 **[The site](https://bracketdash.github.io/anna-gram/)** · **[The guide](https://bracketdash.github.io/anna-gram/guide.html)** · **[Examples](https://bracketdash.github.io/anna-gram/examples/)**
 
-It's plain JavaScript with no dependencies and no build step, for a page, a worker or Node. On a page with [Playset](https://github.com/bracketdash/playset), it's also the plugin `Playset.words`.
+It's plain JavaScript with no dependencies and no build step, for a page, a worker or Node. On a page with [Playset](https://github.com/bracketdash/playset), it's also a plugin, `Playset.AnnaGram`.
 
 ```html
 <script src="https://cdn.jsdelivr.net/npm/anna-gram@1/anna-gram.js"></script>
@@ -58,7 +58,7 @@ That tidies a rough file, keeps the everyday words, and packs them into a file a
 
 ## Coming from playset-words
 
-AnnaGram used to be the `playset-words` package. To move over, install `anna-gram` instead, load `anna-gram.js` and its `lists/`, and use `AnnaGram` where you had `PlaysetWords`. `Playset.words` keeps its name, and list files you've packed still work. [The guide](https://bracketdash.github.io/anna-gram/guide.html#from-playset-words) has the details.
+AnnaGram used to be the `playset-words` package. To move over, install `anna-gram` instead, load `anna-gram.js` and its `lists/`, and use `AnnaGram` where you had `PlaysetWords` or `Playset.words`. List files you've packed still work. [The guide](https://bracketdash.github.io/anna-gram/guide.html#from-playset-words) has the details.
 
 ## Contributing
 

@@ -20,13 +20,17 @@
       };
       document.addEventListener("DOMContentLoaded", async () => {
         try {
-          check("it's the words plugin", Playset.has("words") && Playset.plugins.words.version === AnnaGram.version);
-          check("Playset.words is AnnaGram", Playset.words === AnnaGram);
-          await Playset.words.load("enable");
+          check(
+            "it's the annagram plugin",
+            Playset.has("annagram") && Playset.plugins.annagram.version === AnnaGram.version,
+          );
+          check("Playset.AnnaGram is AnnaGram", Playset.AnnaGram === AnnaGram);
+          check("the old name still works", Playset.has("words") && Playset.words === AnnaGram);
+          await Playset.AnnaGram.load("enable");
           check(
             "it fetches lists from beside its own file, not Playset's",
-            Playset.words.isWord("zebra") && Playset.words.base.endsWith("/lists/"),
-            Playset.words.base,
+            Playset.AnnaGram.isWord("zebra") && Playset.AnnaGram.base.endsWith("/lists/"),
+            Playset.AnnaGram.base,
           );
         } catch (e) {
           check("no errors", false, String(e && e.stack));

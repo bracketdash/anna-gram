@@ -89,7 +89,7 @@ export interface ListStats {
 export interface AnnaGram {
   version: string;
   /** The Playset plugin: Playset.use(words.plugin). Loading the file does this for you. */
-  plugin: { name: "words"; version: string; install(): AnnaGram };
+  plugin: { name: "annagram"; version: string; install(Playset: object): void };
 
   /** A list as an array of words. Unpacked once, then kept, so don't change it. */
   list(name?: string): string[];

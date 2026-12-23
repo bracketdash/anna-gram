@@ -270,9 +270,10 @@ test("contractions have one apostrophe, and letter frequencies cover a to z", ()
 
 test("it's a Playset plugin, and a module with the same exports", async () => {
   const Playset = require("playset");
-  assert.ok(Playset.has("words"));
-  assert.equal(Playset.words, W);
-  assert.equal(Playset.plugins.words.version, W.version);
+  assert.ok(Playset.has("annagram"));
+  assert.equal(Playset.AnnaGram, W);
+  assert.equal(Playset.plugins.annagram.version, W.version);
+  assert.equal(Playset.words, W); // the old name
   const mod = await import("../anna-gram.mjs");
   assert.equal(mod.default, W);
   assert.equal(mod.isWord, W.isWord);

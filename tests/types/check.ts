@@ -5,7 +5,7 @@ import "anna-gram/playset";
 import Playset from "playset";
 
 const real: boolean = isWord("zebra");
-const fits: string[] = Playset.words.match("h?ll?", "enable");
+const fits: string[] = Playset.AnnaGram.match("h?ll?", "enable");
 const made: string[] = words.anagrams("tinsel", "enable", { min: 3 });
 const trie: FlatTrie = words.trie();
 words.load("enable").then((list) => list.length);

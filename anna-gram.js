@@ -3,7 +3,7 @@
  * https://github.com/bracketdash/anna-gram · MIT License · (c) Michael Hatch
  * (The lists have their own licenses: see the README.)
  *
- * It works alone, and it's a Playset plugin: with Playset on the page, it's Playset.words.
+ * It works alone, and it's a Playset plugin: with Playset on the page, it's Playset.AnnaGram.
  * Load it and each list you need, in any order:
  *   <script src="anna-gram.js" defer></script>
  *   <script src="lists/enable.js" defer></script>
@@ -989,11 +989,19 @@ o'clock mustn't needn't`
     base: script ? script.slice(0, script.lastIndexOf("/") + 1) + "lists/" : "lists/",
   };
 
-  /** The Playset plugin: Playset.words is everything above. */
-  api.plugin = { name: "words", version: VERSION, install: () => api };
+  /** The Playset plugin: Playset.AnnaGram is everything above. */
+  api.plugin = {
+    name: "annagram",
+    version: VERSION,
+    install(Playset) {
+      Playset.AnnaGram = api;
+    },
+  };
+  // Pages written for playset-words, this library's old name, look for a plugin called "words".
+  const oldPlugin = { name: "words", version: VERSION, install: () => api };
 
   if (typeof module === "object" && module.exports) module.exports = api;
   root.AnnaGram = api;
   // Install into Playset now, or as soon as it loads.
-  (root.PlaysetPlugins = root.PlaysetPlugins || []).push(api.plugin);
+  (root.PlaysetPlugins = root.PlaysetPlugins || []).push(api.plugin, oldPlugin);
 })(typeof globalThis !== "undefined" ? globalThis : this);

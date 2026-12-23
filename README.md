@@ -17,10 +17,10 @@ npm install anna-gram
 | `import "playset-words/playset"` (types)                        | `import "anna-gram/playset"`                               |
 | `https://cdn.jsdelivr.net/npm/playset-words@1/playset-words.js` | `https://cdn.jsdelivr.net/npm/anna-gram@1/anna-gram.js`    |
 | `https://cdn.jsdelivr.net/npm/playset-words@1/lists/enable.js`  | `https://cdn.jsdelivr.net/npm/anna-gram@1/lists/enable.js` |
-| `PlaysetWords`                                                  | `AnnaGram`                                                 |
+| `PlaysetWords`, or `Playset.words`                              | `AnnaGram`                                                 |
 | `npx playset-words pack animals.txt`                            | `npx anna-gram pack animals.txt`                           |
 
-Change the library and its lists together. `Playset.words` keeps its name, every function here works the same there, and list files you've packed with `playset-words` still load.
+Change the library and its lists together. Every function here works the same there, and list files you've packed with `playset-words` still load.
 
 ## License
 

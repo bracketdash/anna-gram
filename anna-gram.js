@@ -10,7 +10,7 @@
  * then:
  *   AnnaGram.list("enable")            every word, as an array
  *   AnnaGram.isWord("zebra")           true
- *   AnnaGram.match("h?ll?")            ["hallo", "hello", "hills", …]
+ *   AnnaGram.match("h?ll?")            ["hallo", "halls", "hello", …]
  *   AnnaGram.anagrams("tinsel")        ["elints", "enlist", "inlets", "listen", …]
  *   AnnaGram.startingWith("quiz")      ["quiz", "quizmaster", …]
  *   AnnaGram.find({ starts: "qu", ends: "t", length: 5 })
@@ -660,7 +660,7 @@
     return path;
   }
 
-  /** The letters that make a new word when added before or after one: hooks("lam") gives { before: ["c", "f", "s"], after: ["a", "b", …] }. */
+  /** The letters that make a new word when added before or after one: hooks("lam") gives { before: ["b", "c", "f", "s"], after: ["a", "b", …] }. */
   function hooks(word, name = "enable") {
     const t = trie(name);
     const w = clean(word);
